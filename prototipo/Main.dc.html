@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Listas — protótipo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F5F7; color: #16181D; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow: hidden; position: relative">
+
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; height: 844px">
+  <header style="padding: 56px 20px 20px; display: flex; flex-direction: column; gap: 4px">
+    <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.5px">Minhas listas</h1>
+    <p style="margin: 0; font-size: 15px; color: #5B616E">{{ countLabel }}</p>
+  </header>
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 12px">
+    <sc-for list="{{ lists }}" as="item" hint-placeholder-count="4">
+      <button type="button" onClick="{{ item.open }}" aria-label="Abrir lista {{ item.name }}" style="width: 100%; box-sizing: border-box; text-align: left; background: #FFFFFF; border: 1px solid #E3E5EA; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; font: inherit; color: inherit">
+        <span style="display: flex; align-items: center; gap: 14px; width: 100%">
+          <span style="width: 44px; height: 44px; border-radius: 14px; background: {{ item.color }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ item.icon.p0 }}"></path><path d="{{ item.icon.p1 }}"></path><path d="{{ item.icon.p2 }}"></path><path d="{{ item.icon.p3 }}"></path><path d="{{ item.icon.p4 }}"></path></svg>
+          </span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 17px; font-weight: 600">{{ item.name }}</span>
+            <span style="font-size: 14px; color: #5B616E">{{ item.summary }}</span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B616E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+        </span>
+        <span style="display: block; width: 100%; height: 6px; border-radius: 3px; background: #EDEEF2; overflow: hidden">
+          <span style="display: block; height: 6px; border-radius: 3px; width: {{ item.pct }}%; background: {{ item.color }}"></span>
+        </span>
+      </button>
+    </sc-for>
+    <sc-if value="{{ noLists }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 48px 16px; text-align: center; color: #5B616E; font-size: 15px">Nenhuma lista ainda. Crie a primeira abaixo.</div>
+    </sc-if>
+  </div>
+
+  <div style="padding: 12px 20px 32px; background: #F4F5F7">
+    <button type="button" onClick="{{ goNew }}" style="width: 100%; height: 56px; border: none; border-radius: 16px; background: #16181D; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+      Nova lista
+    </button>
+  </div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 844px">
+  <header style="padding: 44px 20px 16px; display: flex; flex-direction: column; gap: 16px; background: #FFFFFF; border-bottom: 1px solid #E3E5EA">
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <button type="button" onClick="{{ askExit }}" style="height: 44px; padding: 0 14px 0 8px; margin-left: -8px; border: none; border-radius: 12px; background: transparent; color: #16181D; font: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+        Sair da lista
+      </button>
+      <span style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: #EDEEF2; color: #3D424D; font-size: 13px; font-weight: 600">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3D424D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+        Modo foco
+      </span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="width: 36px; height: 36px; border-radius: 11px; background: {{ active.color }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ active.icon.p0 }}"></path><path d="{{ active.icon.p1 }}"></path><path d="{{ active.icon.p2 }}"></path><path d="{{ active.icon.p3 }}"></path><path d="{{ active.icon.p4 }}"></path></svg>
+      </span>
+      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px">{{ active.name }}</h1>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 14px; color: #5B616E">{{ active.progressLabel }}</span>
+      <span style="display: block; height: 6px; border-radius: 3px; background: #EDEEF2; overflow: hidden">
+        <span style="display: block; height: 6px; border-radius: 3px; width: {{ active.pct }}%; background: {{ active.color }}"></span>
+      </span>
+    </div>
+  </header>
+
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 8px">
+    <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: 56px 16px; text-align: center; color: #5B616E; font-size: 15px">Lista vazia. Adicione o primeiro item abaixo.</div>
+    </sc-if>
+
+    <sc-for list="{{ rows }}" as="it" hint-placeholder-count="5">
+      <sc-if value="{{ it.isHeader }}" hint-placeholder-val="{{ false }}">
+        <h2 style="margin: 16px 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #5B616E">Concluídos</h2>
+      </sc-if>
+      <sc-if value="{{ it.isItem }}" hint-placeholder-val="{{ true }}">
+        <div style="position: relative; border-radius: 14px; overflow: hidden">
+          <sc-if value="{{ it.showUnder }}" hint-placeholder-val="{{ false }}">
+            <div style="position: absolute; top: 0; bottom: 0; left: 0; right: 0; display: flex">
+              <button type="button" onClick="{{ it.edit }}" tabIndex="{{ it.editTab }}" style="flex: 1; border: none; padding: 0 0 0 22px; background: #3D424D; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: flex-start; gap: 8px; cursor: pointer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
+                Editar
+              </button>
+              <button type="button" onClick="{{ it.remove }}" tabIndex="{{ it.removeTab }}" style="flex: 1; border: none; padding: 0 22px 0 0; background: #B42318; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: flex-end; gap: 8px; cursor: pointer">
+                Apagar
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
+              </button>
+            </div>
+          </sc-if>
+          <div onPointerDown="{{ it.down }}" onPointerMove="{{ it.move }}" onPointerUp="{{ it.up }}" onPointerLeave="{{ it.up }}" onPointerCancel="{{ it.up }}" style="position: relative; box-sizing: border-box; min-height: 58px; background: {{ it.bg }}; border: 1px solid #E3E5EA; border-radius: 14px; padding: 6px 14px 6px 8px; display: flex; align-items: center; gap: 4px; transform: translateX({{ it.dx }}px); transition: {{ it.transition }}; touch-action: pan-y; user-select: none">
+            <button type="button" onClick="{{ it.toggle }}" aria-label="{{ it.toggleLabel }}" style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0">
+              <sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}">
+                <span style="width: 24px; height: 24px; border-radius: 12px; background: {{ it.color }}; display: flex; align-items: center; justify-content: center">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                </span>
+              </sc-if>
+              <sc-if value="{{ it.notDone }}" hint-placeholder-val="{{ true }}">
+                <span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 12px; border: 2px solid {{ it.color }}; display: block"></span>
+              </sc-if>
+            </button>
+            <sc-if value="{{ it.editing }}" hint-placeholder-val="{{ false }}">
+              <input type="text" ref="{{ editRef }}" value="{{ editText }}" onChange="{{ onEditText }}" onKeyDown="{{ onEditKey }}" onBlur="{{ saveEdit }}" enterKeyHint="done" aria-label="Editar item" style="flex: 1; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 10px; border: 2px solid {{ it.color }}; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 16px; color: #16181D; user-select: text">
+            </sc-if>
+            <sc-if value="{{ it.notEditing }}" hint-placeholder-val="{{ true }}">
+              <span style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; color: {{ it.textColor }}; text-decoration: {{ it.deco }}">{{ it.text }}</span>
+            </sc-if>
+          </div>
+        </div>
+      </sc-if>
+    </sc-for>
+
+    <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
+      <p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #5B616E; text-align: center">Deslize um item para a direita para editar, para a esquerda para apagar.</p>
+    </sc-if>
+  </div>
+
+  <div style="padding: 12px 16px 28px; background: #FFFFFF; border-top: 1px solid #E3E5EA; display: flex; gap: 10px; align-items: center">
+    <input type="text" ref="{{ draftRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onDraftKey }}" enterKeyHint="enter" aria-label="Novo item" placeholder="Digite e aperte Enter…" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D5D8DF; border-radius: 14px; background: #F4F5F7; font: inherit; font-size: 16px; color: #16181D">
+    <button type="button" onClick="{{ addItem }}" aria-label="Adicionar item" style="width: 48px; height: 48px; border: none; border-radius: 14px; background: {{ active.color }}; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; opacity: {{ addOpacity }}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+  </div>
+
+</div>
+</sc-if>
+
+<sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; height: 844px; background: #FFFFFF">
+  <header style="padding: 44px 20px 8px; display: flex; align-items: center; justify-content: space-between">
+    <button type="button" onClick="{{ cancelNew }}" style="height: 44px; padding: 0 8px; margin-left: -8px; border: none; background: transparent; color: #16181D; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Cancelar</button>
+  </header>
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 28px">
+    <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px">Nova lista</h1>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <label for="nome-lista" style="font-size: 14px; font-weight: 600; color: #3D424D">Nome</label>
+      <input id="nome-lista" type="text" value="{{ newName }}" onChange="{{ onNewName }}" onKeyDown="{{ onNewKey }}" placeholder="Ex.: Farmácia, Estudos, Casa" style="height: 52px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D5D8DF; border-radius: 14px; background: #F4F5F7; font: inherit; font-size: 17px; color: #16181D">
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 14px; font-weight: 600; color: #3D424D">Cor</span>
+      <div style="display: flex; gap: 14px; flex-wrap: wrap">
+        <sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="5">
+          <button type="button" onClick="{{ sw.pick }}" aria-label="{{ sw.name }}" aria-pressed="{{ sw.selected }}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: {{ sw.hex }}; box-shadow: {{ sw.ring }}; cursor: pointer"></button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 14px; font-weight: 600; color: #3D424D">Ícone</span>
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+        <sc-for list="{{ iconChoices }}" as="ic" hint-placeholder-count="10">
+          <button type="button" onClick="{{ ic.pick }}" aria-label="{{ ic.name }}" aria-pressed="{{ ic.selected }}" style="height: 56px; border-radius: 14px; border: 1px solid {{ ic.border }}; background: {{ ic.bg }}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ ic.stroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.p0 }}"></path><path d="{{ ic.p1 }}"></path><path d="{{ ic.p2 }}"></path><path d="{{ ic.p3 }}"></path><path d="{{ ic.p4 }}"></path></svg>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <span style="font-size: 14px; font-weight: 600; color: #3D424D">Prévia</span>
+      <div style="border: 1px solid #E3E5EA; border-radius: 18px; padding: 16px; display: flex; align-items: center; gap: 14px; background: #F4F5F7">
+        <span style="width: 44px; height: 44px; border-radius: 14px; background: {{ newHex }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ newIconPaths.p0 }}"></path><path d="{{ newIconPaths.p1 }}"></path><path d="{{ newIconPaths.p2 }}"></path><path d="{{ newIconPaths.p3 }}"></path><path d="{{ newIconPaths.p4 }}"></path></svg>
+        </span>
+        <span style="display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 17px; font-weight: 600">{{ previewName }}</span>
+          <span style="font-size: 14px; color: #5B616E">Vazia</span>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div style="padding: 12px 20px 32px">
+    <button type="button" onClick="{{ createList }}" disabled="{{ createDisabled }}" style="width: 100%; height: 56px; border: none; border-radius: 16px; background: #16181D; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; opacity: {{ createOpacity }}">Criar e abrir lista</button>
+  </div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tela":{"editor":"enum","options":["inicio","lista","nova"],"default":"inicio"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = {
+    screen: null,
+    activeId: null,
+    swipeId: null,
+    swipeDx: 0,
+    dragging: false,
+    editingId: null,
+    editText: '',
+    draft: '',
+    newName: '',
+    newColor: 'azul',
+    newIcon: 'carrinho',
+    nextId: 100,
+    lists: [
+      { id: 'l1', name: 'Mercado', color: 'verde', icon: 'carrinho', items: [
+        { id: 'i1', text: 'Arroz', done: true },
+        { id: 'i2', text: 'Feijão', done: false },
+        { id: 'i3', text: 'Café', done: false },
+        { id: 'i4', text: 'Frutas da semana', done: false },
+        { id: 'i5', text: 'Detergente', done: true }
+      ] },
+      { id: 'l2', name: 'Trabalho', color: 'azul', icon: 'maleta', items: [
+        { id: 'i6', text: 'Revisar proposta', done: false },
+        { id: 'i7', text: 'Responder e-mails', done: true },
+        { id: 'i8', text: 'Preparar reunião de sexta', done: false }
+      ] },
+      { id: 'l3', name: 'Viagem', color: 'laranja', icon: 'aviao', items: [
+        { id: 'i9', text: 'Passaporte', done: false },
+        { id: 'i10', text: 'Carregador', done: false },
+        { id: 'i11', text: 'Reservar hotel', done: true }
+      ] },
+      { id: 'l4', name: 'Leituras', color: 'roxo', icon: 'livro', items: [] }
+    ]
+  };
+
+  palette() {
+    return [
+      { id: 'azul', name: 'Azul', hex: '#2B59C3' },
+      { id: 'verde', name: 'Verde', hex: '#2F7D4F' },
+      { id: 'laranja', name: 'Laranja', hex: '#C2570C' },
+      { id: 'roxo', name: 'Roxo', hex: '#6D4BC2' },
+      { id: 'rosa', name: 'Rosa', hex: '#B83A75' }
+    ];
+  }
+  // Ícones Lucide v0.460.0 (licença ISC), os mesmos de assets/icons/. Retângulos e círculos viraram paths.
+  icons() {
+    return [
+      { id: 'carrinho', name: 'Carrinho', d: ['M7 21a1 1 0 1 0 2 0a1 1 0 1 0-2 0z', 'M18 21a1 1 0 1 0 2 0a1 1 0 1 0-2 0z', 'M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'] },
+      { id: 'maleta', name: 'Maleta', d: ['M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16', 'M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z'] },
+      { id: 'aviao', name: 'Avião', d: ['M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z'] },
+      { id: 'livro', name: 'Livro', d: ['M12 7v14', 'M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z'] },
+      { id: 'casa', name: 'Casa', d: ['M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8', 'M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'] },
+      { id: 'coracao', name: 'Coração', d: ['M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'] },
+      { id: 'haltere', name: 'Haltere', d: ['M14.4 14.4 9.6 9.6', 'M18.657 21.485a2 2 0 1 1-2.829-2.828l-1.767 1.768a2 2 0 1 1-2.829-2.829l6.364-6.364a2 2 0 1 1 2.829 2.829l-1.768 1.767a2 2 0 1 1 2.828 2.829z', 'm21.5 21.5-1.4-1.4', 'M3.9 3.9 2.5 2.5', 'M6.404 12.768a2 2 0 1 1-2.829-2.829l1.768-1.767a2 2 0 1 1-2.828-2.829l2.828-2.828a2 2 0 1 1 2.829 2.828l1.767-1.768a2 2 0 1 1 2.829 2.829z'] },
+      { id: 'formatura', name: 'Estudos', d: ['M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z', 'M22 10v6', 'M6 12.5V16a6 3 0 0 0 12 0v-3.5'] },
+      { id: 'remedio', name: 'Remédio', d: ['m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z', 'm8.5 8.5 7 7'] },
+      { id: 'presente', name: 'Presente', d: ['M4 8h16a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z', 'M12 8v13', 'M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7', 'M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5'] }
+    ];
+  }
+  iconPaths(id) {
+    const all = this.icons();
+    const ic = all.find((x) => x.id === id) || all[0];
+    return { p0: ic.d[0] || '', p1: ic.d[1] || '', p2: ic.d[2] || '', p3: ic.d[3] || '', p4: ic.d[4] || '' };
+  }
+  hex(id) {
+    const c = this.palette().find((p) => p.id === id);
+    return c ? c.hex : '#2B59C3';
+  }
+  tela() { return this.props.tela ?? 'inicio'; }
+  currentScreen() {
+    return this.state.screen || this.tela();
+  }
+  currentActiveId() {
+    if (this.state.activeId) return this.state.activeId;
+    return this.state.lists.length ? this.state.lists[0].id : null;
+  }
+  open(id) { this.setState({ screen: 'lista', activeId: id, draft: '', swipeId: null, swipeDx: 0, editingId: null }); }
+  exit() { this.saveEdit(); this.setState({ screen: 'inicio', draft: '', swipeId: null, swipeDx: 0, editingId: null }); }
+
+  closeSwipe() { this.setState({ swipeId: null, swipeDx: 0, dragging: false }); }
+  pointerDown(id, e) {
+    if (this.state.editingId === id) return;
+    if (this.state.swipeId && this.state.swipeId !== id) this.closeSwipe();
+    const base = this.state.swipeId === id ? this.state.swipeDx : 0;
+    this.drag = { id: id, x0: e.clientX, y0: e.clientY, base: base, moved: false };
+  }
+  pointerMove(id, e) {
+    const d = this.drag;
+    if (!d || d.id !== id) return;
+    const dx = e.clientX - d.x0;
+    if (!d.moved) {
+      if (Math.abs(dx) < 8) return;
+      if (Math.abs(e.clientY - d.y0) > Math.abs(dx)) { this.drag = null; return; }
+      d.moved = true;
+    }
+    const v = Math.max(-140, Math.min(140, d.base + dx));
+    this.setState({ swipeId: id, swipeDx: v, dragging: true });
+  }
+  pointerUp(id) {
+    const d = this.drag;
+    if (!d || d.id !== id) return;
+    this.drag = null;
+    if (!d.moved) return;
+    this.justDragged = true;
+    setTimeout(() => { this.justDragged = false; }, 50);
+    const v = this.state.swipeDx;
+    const target = v > 56 ? 96 : v < -56 ? -96 : 0;
+    this.setState({ swipeId: target ? id : null, swipeDx: target, dragging: false });
+  }
+  startEdit(item) {
+    this.setState({ editingId: item.id, editText: item.text, swipeId: null, swipeDx: 0, dragging: false });
+  }
+  saveEdit() {
+    const id = this.state.editingId;
+    if (!id) return;
+    const t = this.state.editText.trim();
+    this.setState({
+      editingId: null,
+      editText: '',
+      lists: t ? this.mapActive((l) => ({ ...l, items: l.items.map((i) => (i.id === id ? { ...i, text: t } : i)) })) : this.state.lists
+    });
+  }
+  mapActive(fn) {
+    const id = this.currentActiveId();
+    return this.state.lists.map((l) => (l.id === id ? fn(l) : l));
+  }
+  addItem() {
+    const t = this.state.draft.trim();
+    if (!t) return;
+    const nid = 'i' + this.state.nextId;
+    this.setState({
+      nextId: this.state.nextId + 1,
+      draft: '',
+      lists: this.mapActive((l) => ({ ...l, items: [...l.items, { id: nid, text: t, done: false }] }))
+    });
+    if (this.draftEl) this.draftEl.focus();
+  }
+  toggle(itemId) {
+    if (this.justDragged) return;
+    if (this.state.swipeId) { this.closeSwipe(); return; }
+    this.setState({ lists: this.mapActive((l) => ({ ...l, items: l.items.map((i) => (i.id === itemId ? { ...i, done: !i.done } : i)) })) });
+  }
+  remove(itemId) {
+    this.setState({ swipeId: null, swipeDx: 0, lists: this.mapActive((l) => ({ ...l, items: l.items.filter((i) => i.id !== itemId) })) });
+  }
+  createList() {
+    const n = this.state.newName.trim();
+    if (!n) return;
+    const id = 'l' + this.state.nextId;
+    this.setState({
+      nextId: this.state.nextId + 1,
+      lists: [...this.state.lists, { id: id, name: n, color: this.state.newColor, icon: this.state.newIcon, items: [] }],
+      screen: 'lista', activeId: id, newName: '', newColor: 'azul', newIcon: 'carrinho', draft: ''
+    });
+  }
+  summary(done, total) {
+    if (total === 0) return 'Vazia';
+    if (done === total) return 'Tudo concluído';
+    return done + ' de ' + total + ' concluídos';
+  }
+
+  renderVals() {
+    const s = this.state;
+    const screen = this.currentScreen();
+    const lists = s.lists.map((l) => {
+      const done = l.items.filter((i) => i.done).length;
+      const total = l.items.length;
+      return {
+        name: l.name,
+        icon: this.iconPaths(l.icon),
+        color: this.hex(l.color),
+        summary: this.summary(done, total),
+        pct: total ? Math.round((done / total) * 100) : 0,
+        open: () => this.open(l.id)
+      };
+    });
+
+    const raw = s.lists.find((l) => l.id === this.currentActiveId()) || { name: '', color: 'azul', icon: 'carrinho', items: [] };
+    const color = this.hex(raw.color);
+    const doneCount = raw.items.filter((i) => i.done).length;
+    const total = raw.items.length;
+    const toItem = (i) => {
+      const dx = s.swipeId === i.id ? s.swipeDx : 0;
+      const editing = s.editingId === i.id;
+      return {
+        isItem: true,
+        isHeader: false,
+        text: i.text,
+        color: color,
+        done: i.done,
+        notDone: !i.done,
+        editing: editing,
+        notEditing: !editing,
+        bg: i.done ? '#FAFAFB' : '#FFFFFF',
+        textColor: i.done ? '#6B7180' : '#16181D',
+        deco: i.done ? 'line-through' : 'none',
+        toggleLabel: (i.done ? 'Reabrir ' : 'Concluir ') + i.text,
+        dx: dx,
+        showUnder: dx !== 0,
+        transition: s.dragging && s.swipeId === i.id ? 'none' : 'transform 180ms ease',
+        editTab: dx > 0 ? 0 : -1,
+        removeTab: dx < 0 ? 0 : -1,
+        down: (e) => this.pointerDown(i.id, e),
+        move: (e) => this.pointerMove(i.id, e),
+        up: () => this.pointerUp(i.id),
+        toggle: () => this.toggle(i.id),
+        edit: () => this.startEdit(i),
+        remove: () => this.remove(i.id)
+      };
+    };
+    const pendingRows = raw.items.filter((i) => !i.done).map(toItem);
+    const doneRows = raw.items.filter((i) => i.done).map(toItem);
+    const rows = doneRows.length ? pendingRows.concat([{ isHeader: true, isItem: false }], doneRows) : pendingRows;
+
+    const newName = s.newName.trim();
+
+    return {
+      isHome: screen === 'inicio',
+      isList: screen === 'lista',
+      isNew: screen === 'nova',
+      lists: lists,
+      noLists: lists.length === 0,
+      countLabel: lists.length === 1 ? '1 lista' : lists.length + ' listas',
+      goNew: () => this.setState({ screen: 'nova', newName: '', newColor: 'azul', newIcon: 'carrinho' }),
+
+      active: {
+        name: raw.name,
+        color: color,
+        icon: this.iconPaths(raw.icon),
+        pct: total ? Math.round((doneCount / total) * 100) : 0,
+        progressLabel: this.summary(doneCount, total)
+      },
+      rows: rows,
+      hasItems: total > 0,
+      isEmpty: total === 0,
+      editText: s.editText,
+      onEditText: (e) => this.setState({ editText: e.target.value }),
+      onEditKey: (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); this.saveEdit(); }
+        if (e.key === 'Escape') this.setState({ editingId: null, editText: '' });
+      },
+      saveEdit: () => this.saveEdit(),
+      editRef: (el) => { if (el && document.activeElement !== el) el.focus(); },
+      draft: s.draft,
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      onDraftKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.addItem(); } },
+      draftRef: (el) => { this.draftEl = el; },
+      addItem: () => this.addItem(),
+      addOpacity: s.draft.trim() ? 1 : 0.5,
+      askExit: () => this.exit(),
+
+      newName: s.newName,
+      onNewName: (e) => this.setState({ newName: e.target.value }),
+      onNewKey: (e) => { if (e.key === 'Enter') this.createList(); },
+      cancelNew: () => this.setState({ screen: 'inicio' }),
+      swatches: this.palette().map((p) => ({
+        name: p.name,
+        hex: p.hex,
+        selected: p.id === s.newColor,
+        ring: p.id === s.newColor ? '0 0 0 3px #FFFFFF, 0 0 0 5px ' + p.hex : 'none',
+        pick: () => this.setState({ newColor: p.id })
+      })),
+      newHex: this.hex(s.newColor),
+      newIconPaths: this.iconPaths(s.newIcon),
+      iconChoices: this.icons().map((ic) => {
+        const sel = ic.id === s.newIcon;
+        return Object.assign({
+          name: ic.name,
+          selected: sel,
+          bg: sel ? this.hex(s.newColor) : '#F4F5F7',
+          border: sel ? this.hex(s.newColor) : '#E3E5EA',
+          stroke: sel ? '#FFFFFF' : '#3D424D',
+          pick: () => this.setState({ newIcon: ic.id })
+        }, this.iconPaths(ic.id));
+      }),
+      previewName: newName || 'Nova lista',
+      createList: () => this.createList(),
+      createDisabled: !newName,
+      createOpacity: newName ? 1 : 0.4
+    };
+  }
+}
+</script>
+</body>
+</html>
