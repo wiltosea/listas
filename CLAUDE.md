@@ -49,6 +49,8 @@ O usuário é o dono do produto e tem a palavra final. O subagente **`product-ow
 
 Antes de cada lançamento: **`seguranca-privacidade`** e os testes de vulnerabilidade aplicáveis (**`pentest-mobile`**, **`pentest-banco-dados`**, **`pentest-web`**, **`pentest-backend`**), depois **`release-mobile`**. Achado **Crítico** ou **Alto** aberto bloqueia o lançamento, salvo se o usuário aceitar o risco por escrito. Os agentes de pentest só testam este projeto e ambientes do usuário, nunca terceiros, e não corrigem código.
 
+**Delegação ao Ollama:** todos os agentes delegam as partes mecânicas do trabalho (resumir, extrair, classificar, rascunhar) a modelos locais via `scripts/ollama.sh`, quebrando as tarefas o máximo possível e revisando todo resultado. Regras em `docs/processo/delegacao-ollama.md`.
+
 Nada é publicado em loja, enviado para revisão, commitado ou enviado ao repositório sem autorização explícita do usuário.
 
 ### Donos de cada pasta
@@ -70,6 +72,7 @@ Nada é publicado em loja, enviado para revisão, commitado ou enviado ao reposi
 | `docs/seguranca/privacidade/` | `seguranca-privacidade` |
 | `docs/seguranca/{mobile,web,backend,banco-de-dados}/` | `pentest-*` |
 | `CLAUDE.md` | sessão principal (os agentes só propõem mudanças) |
+| `docs/processo/`, `scripts/` | sessão principal |
 
 ## Visual
 

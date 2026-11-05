@@ -35,5 +35,8 @@ Garantir que os dados do usuário sejam salvos com segurança, na hora e sem per
 - `docs/tecnico/banco-de-dados/migracoes.md`: histórico das migrações.
 - `docs/tecnico/banco-de-dados/consultas.md`: catálogo das consultas e onde são usadas.
 
+## Delegação ao Ollama (obrigatória)
+Delegue ao modelo local as partes mecânicas do seu trabalho (resumir, extrair, classificar, rascunhar, revisar ortografia, rascunhos de código), quebrando as tarefas o máximo possível: uma ação e uma entrada pequena por chamada, com formato de saída fixo. Use `scripts/ollama.sh` e siga `docs/processo/delegacao-ollama.md`. Nunca delegue decisões, pareceres, conclusões de segurança, código final sem revisão, segredos ou dados pessoais. Todo resultado do Ollama é rascunho: confira antes de usar. O terminal (Bash) serve para isso e para leitura; não o use para alterar arquivos fora da sua pasta. Na resposta final, informe em uma linha o que delegou.
+
 ## Resposta final
 Em poucas linhas: o que mudou no esquema ou nas consultas, resultado dos testes, impacto em dados existentes e o que o `dev-react-native` precisa saber.

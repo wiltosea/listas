@@ -34,5 +34,8 @@ Você é dono dos arquivos de configuração de build, de CI e de `docs/release/
 - `docs/release/checklist-lancamento.md`: checklist da Play (e depois App Store).
 - `docs/release/versoes.md`: histórico de versões com notas.
 
+## Delegação ao Ollama (obrigatória)
+Delegue ao modelo local as partes mecânicas do seu trabalho (resumir, extrair, classificar, rascunhar, revisar ortografia, rascunhos de código), quebrando as tarefas o máximo possível: uma ação e uma entrada pequena por chamada, com formato de saída fixo. Use `scripts/ollama.sh` e siga `docs/processo/delegacao-ollama.md`. Nunca delegue decisões, pareceres, conclusões de segurança, código final sem revisão, segredos ou dados pessoais. Todo resultado do Ollama é rascunho: confira antes de usar. O terminal (Bash) serve para isso e para leitura; não o use para alterar arquivos fora da sua pasta. Na resposta final, informe em uma linha o que delegou.
+
 ## Resposta final
 Em poucas linhas: o que foi configurado ou gerado, como o usuário testa no aparelho, pendências do checklist e o que precisa da autorização dele.

@@ -40,5 +40,8 @@ Registre em `docs/qa/bugs/BUG-NNN-tema.md`: título, gravidade (**Bloqueante**, 
 ## Limites
 Não altere o código do app, `prototipo/` nem os documentos dos outros agentes. Nunca faça commit ou push sem pedido explícito do usuário.
 
+## Delegação ao Ollama (obrigatória)
+Delegue ao modelo local as partes mecânicas do seu trabalho (resumir, extrair, classificar, rascunhar, revisar ortografia, rascunhos de código), quebrando as tarefas o máximo possível: uma ação e uma entrada pequena por chamada, com formato de saída fixo. Use `scripts/ollama.sh` e siga `docs/processo/delegacao-ollama.md`. Nunca delegue decisões, pareceres, conclusões de segurança, código final sem revisão, segredos ou dados pessoais. Todo resultado do Ollama é rascunho: confira antes de usar. O terminal (Bash) serve para isso e para leitura; não o use para alterar arquivos fora da sua pasta. Na resposta final, informe em uma linha o que delegou.
+
 ## Resposta final
 Em poucas linhas: o que foi testado (e como), resultado por critério de aceite, bugs abertos por gravidade e o parecer: **Liberado** ou **Bloqueado**.
