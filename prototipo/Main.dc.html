@@ -10,43 +10,116 @@
 <helmet>
 <style>
 body{margin:0}
+/* Tokens de docs/ui/tokens.md (tema claro), como variáveis CSS (I-13). */
+:root{
+  --color-background:#F4F5F7;
+  --color-surface:#FFFFFF;
+  --color-surface-sunken:#F4F5F7;
+  --color-surface-inverse:#16181D;
+  --color-border:#E3E5EA;
+  --color-border-field:#6B7180;
+  --color-fill-subtle:#EDEEF2;
+  --color-text:#16181D;
+  --color-text-secondary:#5B616E;
+  --color-text-done:var(--color-text-secondary);
+  --color-text-inverse:#FFFFFF;
+  --color-on-color:#FFFFFF;
+  --color-button-primary-bg:var(--color-surface-inverse);
+  --color-button-primary-text:var(--color-text-inverse);
+  --color-action-edit:#3D424D;
+  --color-danger:#B42318;
+  --color-danger-text:#B42318;
+  --color-ring-gap:var(--color-surface);
+  --color-focus-ring:var(--color-text);
+  --color-list-blue:#2B59C3;
+  --color-list-green:#2F7D4F;
+  --color-list-orange:#C2570C;
+  --color-list-purple:#6D4BC2;
+  --color-list-pink:#B83A75;
+  --opacity-pressed:0.7;
+  --opacity-disabled:0.4;
+}
+/* Pressionado e foco (tokens §9.2; I-14). */
+[data-tap]{-webkit-tap-highlight-color:transparent}
+[data-tap]:active:not(:disabled){opacity:var(--opacity-pressed)}
+[data-tap]:focus{outline:none}
+[data-tap]:focus-visible{outline:2px solid var(--color-focus-ring);outline-offset:2px}
+[data-tap="inset"]:focus-visible{outline-offset:-2px}
+[data-tap="inverse"]:focus-visible{outline-color:var(--color-text-inverse)}
+[data-check]{-webkit-tap-highlight-color:transparent}
+[data-check]:focus{outline:none}
+[data-check]:focus-visible{outline:2px solid var(--color-focus-ring);outline-offset:-2px}
+[data-check]:active > span{opacity:var(--opacity-pressed)}
+[data-editzone]:focus{outline:none}
+[data-editzone]:focus-visible{outline:2px solid var(--color-focus-ring);outline-offset:-2px}
+/* Campos: borda visível (I-05), foco com borda grossa (I-14), placeholder (I-16). */
+[data-field]{border:1px solid var(--color-border-field);padding:0 16px}
+[data-field]:focus{outline:none;border:2px solid var(--color-text);padding:0 15px}
+[data-field]::placeholder{color:var(--color-text-secondary);opacity:1}
+[data-inline]:focus{outline:none}
+/* Corte de nomes. */
+[data-clamp="2"]{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+[data-clamp="1"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Só para leitor de tela. */
+[data-sr]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 </style>
 </helmet>
-<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #F4F5F7; color: #16181D; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow: hidden; position: relative">
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: var(--color-background); color: var(--color-text); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow: hidden; position: relative">
+
+<div data-sr="" aria-live="polite" role="status">{{ announce }}</div>
 
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; height: 844px">
   <header style="padding: 56px 20px 20px; display: flex; flex-direction: column; gap: 4px">
-    <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 700; letter-spacing: -0.5px">Minhas listas</h1>
-    <p style="margin: 0; font-size: 15px; color: #5B616E">{{ countLabel }}</p>
+    <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px">Minhas listas</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 20px; color: var(--color-text-secondary)">{{ countLabel }}</p>
   </header>
 
-  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px 24px; display: flex; flex-direction: column; gap: 12px">
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 20px {{ homePadBottom }}px; display: flex; flex-direction: column; gap: 12px">
+    <!-- SÓ PROTÓTIPO DE TESTE (D-023): bloco da caixa de entrada, só com a propriedade variante="caixa". -->
+    <sc-if value="{{ showInbox }}" hint-placeholder-val="{{ false }}">
+      <section style="background: var(--color-fill-subtle); border-radius: 18px; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0">
+        <div style="display: flex; align-items: center; gap: 8px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+          <h2 aria-label="{{ inboxA11yTitle }}" style="margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: var(--color-text)">{{ inboxTitle }}</h2>
+        </div>
+        <sc-for list="{{ inboxRows }}" as="nt" hint-placeholder-count="2">
+          <button type="button" data-tap="" onClick="{{ nt.open }}" aria-label="{{ nt.text }}" aria-description="Abre as opções para mover ou apagar" style="width: 100%; box-sizing: border-box; min-height: 54px; text-align: left; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 15px 16px; font: inherit; font-size: 16px; line-height: 22px; color: var(--color-text); cursor: pointer">
+            <span data-clamp="2">{{ nt.text }}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{ inboxHasMore }}" hint-placeholder-val="{{ false }}">
+          <button type="button" data-tap="" onClick="{{ inboxShowAll }}" aria-label="{{ inboxMoreA11y }}" style="align-self: flex-start; height: 44px; padding: 0 8px; margin-left: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer">{{ inboxMoreLabel }}</button>
+        </sc-if>
+      </section>
+    </sc-if>
     <sc-for list="{{ lists }}" as="item" hint-placeholder-count="4">
-      <button type="button" onClick="{{ item.open }}" aria-label="Abrir lista {{ item.name }}" style="width: 100%; box-sizing: border-box; text-align: left; background: #FFFFFF; border: 1px solid #E3E5EA; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; font: inherit; color: inherit">
-        <span style="display: flex; align-items: center; gap: 14px; width: 100%">
-          <span style="width: 44px; height: 44px; border-radius: 14px; background: {{ item.color }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ item.icon.p0 }}"></path><path d="{{ item.icon.p1 }}"></path><path d="{{ item.icon.p2 }}"></path><path d="{{ item.icon.p3 }}"></path><path d="{{ item.icon.p4 }}"></path></svg>
-          </span>
-          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-            <span style="font-size: 17px; font-weight: 600">{{ item.name }}</span>
-            <span style="font-size: 14px; color: #5B616E">{{ item.summary }}</span>
-          </span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B616E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+      <button type="button" data-tap="" onClick="{{ item.open }}" aria-label="{{ item.a11yLabel }}" aria-description="Abre a lista" style="width: 100%; box-sizing: border-box; text-align: left; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 18px; padding: 16px; display: flex; align-items: flex-start; gap: 12px; cursor: pointer; font: inherit; color: inherit; flex-shrink: 0">
+        <span aria-hidden="true" style="width: 44px; height: 44px; border-radius: 14px; background: {{ item.color }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ item.icon.p0 }}"></path><path d="{{ item.icon.p1 }}"></path><path d="{{ item.icon.p2 }}"></path><path d="{{ item.icon.p3 }}"></path><path d="{{ item.icon.p4 }}"></path></svg>
         </span>
-        <span style="display: block; width: 100%; height: 6px; border-radius: 3px; background: #EDEEF2; overflow: hidden">
-          <span style="display: block; height: 6px; border-radius: 3px; width: {{ item.pct }}%; background: {{ item.color }}"></span>
+        <span aria-hidden="true" style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span data-clamp="2" style="font-size: 17px; line-height: 22px; font-weight: 600">{{ item.name }}</span>
+          <span style="font-size: 14px; line-height: 20px; color: var(--color-text-secondary)">{{ item.summary }}</span>
         </span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 12px; flex-shrink: 0"><path d="m9 18 6-6-6-6"></path></svg>
       </button>
     </sc-for>
     <sc-if value="{{ noLists }}" hint-placeholder-val="{{ false }}">
-      <div style="padding: 48px 16px; text-align: center; color: #5B616E; font-size: 15px">Nenhuma lista ainda. Crie a primeira abaixo.</div>
+      <div style="padding: 48px 16px; text-align: center; color: var(--color-text-secondary); font-size: 15px; line-height: 20px">Nenhuma lista ainda. Crie a primeira abaixo.</div>
     </sc-if>
   </div>
 
-  <div style="padding: 12px 20px 32px; background: #F4F5F7">
-    <button type="button" onClick="{{ goNew }}" style="width: 100%; height: 56px; border: none; border-radius: 16px; background: #16181D; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+  <!-- SÓ PROTÓTIPO DE TESTE (D-023): aviso de mover/apagar anotação no Início. -->
+  <sc-if value="{{ homeToast }}" hint-placeholder-val="{{ false }}">
+      <div onMouseDown="{{ keepFocus }}" onPointerDown="{{ toastDown }}" onPointerMove="{{ toastMove }}" onPointerUp="{{ toastUp }}" onPointerLeave="{{ toastUp }}" onPointerCancel="{{ toastUp }}" style="position: absolute; left: 20px; right: 20px; bottom: 108px; z-index: 2; box-sizing: border-box; min-height: 48px; padding: 2px 4px 2px 16px; border-radius: 14px; background: var(--color-surface-inverse); color: var(--color-text-inverse); display: flex; align-items: center; gap: 8px; opacity: {{ toastOpacity }}; transform: translateX({{ toastDx }}px); transition: {{ toastTransition }}; touch-action: pan-y; user-select: none">
+        <span data-clamp="1" style="flex: 1; min-width: 0; font-size: 15px; line-height: 20px">{{ toastText }}</span>
+        <button type="button" data-tap="inverse" onMouseDown="{{ keepFocus }}" onClick="{{ undo }}" style="flex-shrink: 0; height: 44px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: var(--color-text-inverse); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer">Desfazer</button>
+      </div>
+  </sc-if>
+  <div style="padding: 12px 20px 32px; background: var(--color-background)">
+    <button type="button" data-tap="" onClick="{{ goNew }}" style="width: 100%; height: 56px; border: none; border-radius: 14px; background: var(--color-button-primary-bg); color: var(--color-button-primary-text); font: inherit; font-size: 16px; line-height: 22px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-button-primary-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
       Nova lista
     </button>
   </div>
@@ -55,147 +128,306 @@ body{margin:0}
 
 <sc-if value="{{ isList }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; flex-direction: column; height: 844px">
-  <header style="padding: 44px 20px 16px; display: flex; flex-direction: column; gap: 16px; background: #FFFFFF; border-bottom: 1px solid #E3E5EA">
-    <div style="display: flex; align-items: center; justify-content: space-between">
-      <button type="button" onClick="{{ askExit }}" style="height: 44px; padding: 0 14px 0 8px; margin-left: -8px; border: none; border-radius: 12px; background: transparent; color: #16181D; font: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+
+  <sc-if value="{{ headerNormal }}" hint-placeholder-val="{{ true }}">
+  <header style="padding: 56px 20px 16px; display: flex; flex-direction: column; gap: 12px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); flex-shrink: 0">
+    <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+      <button type="button" data-tap="" onMouseDown="{{ keepFocus }}" onClick="{{ askExit }}" style="height: 44px; padding: 0 12px 0 8px; margin-left: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
         Sair da lista
       </button>
-      <span style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px; background: #EDEEF2; color: #3D424D; font-size: 13px; font-weight: 600">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3D424D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <sc-if value="{{ notVariant }}" hint-placeholder-val="{{ true }}">
+      <span style="display: flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--color-fill-subtle); color: var(--color-text-secondary); font-size: 13px; line-height: 18px; font-weight: 600; flex-shrink: 0">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
         Modo foco
       </span>
+      </sc-if>
+      <!-- SÓ PROTÓTIPO DE TESTE (D-023): botão da caixa; o selo vai para a linha de contagem (V2). -->
+      <sc-if value="{{ isVariant }}" hint-placeholder-val="{{ false }}">
+      <button type="button" data-tap="" onMouseDown="{{ keepFocus }}" onClick="{{ openCapture }}" aria-label="Caixa de entrada, anotar algo para outra lista" style="height: 44px; padding: 0 8px; margin-right: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0; white-space: nowrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+        Caixa de entrada
+      </button>
+      </sc-if>
     </div>
-    <div style="display: flex; align-items: center; gap: 12px">
-      <span style="width: 36px; height: 36px; border-radius: 11px; background: {{ active.color }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ active.icon.p0 }}"></path><path d="{{ active.icon.p1 }}"></path><path d="{{ active.icon.p2 }}"></path><path d="{{ active.icon.p3 }}"></path><path d="{{ active.icon.p4 }}"></path></svg>
+    <div style="display: flex; align-items: flex-start; gap: 12px">
+      <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: {{ active.color }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ active.icon.p0 }}"></path><path d="{{ active.icon.p1 }}"></path><path d="{{ active.icon.p2 }}"></path><path d="{{ active.icon.p3 }}"></path><path d="{{ active.icon.p4 }}"></path></svg>
       </span>
-      <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px">{{ active.name }}</h1>
-    </div>
-    <div style="display: flex; flex-direction: column; gap: 8px">
-      <span style="font-size: 14px; color: #5B616E">{{ active.progressLabel }}</span>
-      <span style="display: block; height: 6px; border-radius: 3px; background: #EDEEF2; overflow: hidden">
-        <span style="display: block; height: 6px; border-radius: 3px; width: {{ active.pct }}%; background: {{ active.color }}"></span>
-      </span>
+      <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+        <h1 data-clamp="2" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px">{{ active.name }}</h1>
+        <sc-if value="{{ notVariant }}" hint-placeholder-val="{{ true }}">
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-secondary)">{{ active.countLabel }}</p>
+        </sc-if>
+        <sc-if value="{{ isVariant }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+          <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-secondary)">{{ active.countLabel }}</p>
+          <span style="display: flex; align-items: center; gap: 4px; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--color-fill-subtle); color: var(--color-text-secondary); font-size: 13px; line-height: 18px; font-weight: 600; flex-shrink: 0">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Modo foco
+          </span>
+        </div>
+        </sc-if>
+      </div>
     </div>
   </header>
+  </sc-if>
 
-  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 8px">
+  <sc-if value="{{ headerCompactMvp }}" hint-placeholder-val="{{ false }}">
+  <header style="padding: 52px 20px 8px; display: flex; align-items: center; gap: 12px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); flex-shrink: 0">
+    <button type="button" data-tap="" onMouseDown="{{ keepFocus }}" onClick="{{ askExit }}" style="height: 44px; padding: 0 12px 0 8px; margin-left: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      Sair da lista
+    </button>
+    <div style="flex: 1; min-width: 0; height: 44px; display: flex; align-items: center; justify-content: flex-end; gap: 8px">
+      <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: {{ active.color }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ active.icon.p0 }}"></path><path d="{{ active.icon.p1 }}"></path><path d="{{ active.icon.p2 }}"></path><path d="{{ active.icon.p3 }}"></path><path d="{{ active.icon.p4 }}"></path></svg>
+      </span>
+      <h1 data-clamp="1" style="margin: 0; min-width: 0; font-size: 17px; line-height: 22px; font-weight: 600">{{ active.name }}</h1>
+    </div>
+  </header>
+  </sc-if>
+
+  <!-- SÓ PROTÓTIPO DE TESTE (D-023): compacto da variante (V11): "Sair da lista" + botão da caixa; ladrilho e nome ocultos. -->
+  <sc-if value="{{ headerCompactVar }}" hint-placeholder-val="{{ false }}">
+  <header style="padding: 52px 20px 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); flex-shrink: 0">
+    <button type="button" data-tap="" onMouseDown="{{ keepFocus }}" onClick="{{ askExit }}" style="height: 44px; padding: 0 12px 0 8px; margin-left: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      Sair da lista
+    </button>
+    <h1 data-sr="">{{ active.name }}</h1>
+    <button type="button" data-tap="" onMouseDown="{{ keepFocus }}" onClick="{{ openCapture }}" aria-label="Caixa de entrada, anotar algo para outra lista" style="height: 44px; padding: 0 8px; margin-right: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0; white-space: nowrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+        Caixa de entrada
+      </button>
+  </header>
+  </sc-if>
+
+  <div ref="{{ listRef }}" onPointerDown="{{ listDown }}" style="flex: 1; min-height: 0; overflow-y: auto; padding: 16px 20px {{ listPadBottom }}px; scroll-padding-bottom: {{ toastSpace }}px; display: flex; flex-direction: column; gap: 8px">
     <sc-if value="{{ isEmpty }}" hint-placeholder-val="{{ false }}">
-      <div style="padding: 56px 16px; text-align: center; color: #5B616E; font-size: 15px">Lista vazia. Adicione o primeiro item abaixo.</div>
+      <div style="padding: 48px 16px; text-align: center; color: var(--color-text-secondary); font-size: 15px; line-height: 20px">Digite o primeiro item no campo abaixo.</div>
+    </sc-if>
+
+    <sc-if value="{{ showTip }}" hint-placeholder-val="{{ true }}">
+      <div style="background: var(--color-fill-subtle); border-radius: 14px; padding: 16px 16px 4px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0">
+        <p style="margin: 0; font-size: 15px; line-height: 20px; color: var(--color-text)"><span aria-hidden="true">Toque no texto de um item para editar ou apagar. Atalho: deslize o item para o lado.</span><span data-sr="">Dica: cada item tem as ações Editar e Apagar. Toque duas vezes no item para concluir.</span></p>
+        <button type="button" data-tap="" data-passthrough="" onMouseDown="{{ keepFocus }}" onClick="{{ dismissTip }}" aria-description="Fecha a dica" style="align-self: flex-end; height: 44px; padding: 0 8px; margin-right: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer">Entendi</button>
+      </div>
     </sc-if>
 
     <sc-for list="{{ rows }}" as="it" hint-placeholder-count="5">
-      <sc-if value="{{ it.isHeader }}" hint-placeholder-val="{{ false }}">
-        <h2 style="margin: 16px 0 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: #5B616E">Concluídos</h2>
+      <sc-if value="{{ it.isAllDone }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 24px 16px; text-align: center; color: var(--color-text-secondary); font-size: 15px; line-height: 20px; flex-shrink: 0">Nada pendente. Novos itens entram aqui.</div>
       </sc-if>
+
+      <sc-if value="{{ it.isHeader }}" hint-placeholder-val="{{ false }}">
+        <button type="button" data-tap="" data-passthrough="" onMouseDown="{{ keepFocus }}" onClick="{{ toggleSection }}" aria-expanded="{{ sectionOpen }}" aria-label="{{ doneA11yLabel }}" style="margin: 16px -8px 0; min-height: 44px; padding: 0 8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text-secondary); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; text-align: left; flex-shrink: 0">
+          <span>{{ doneTitle }}</span>
+          <sc-if value="{{ sectionOpen }}" hint-placeholder-val="{{ true }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </sc-if>
+          <sc-if value="{{ sectionClosed }}" hint-placeholder-val="{{ false }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </sc-if>
+        </button>
+      </sc-if>
+
+      <sc-if value="{{ it.isBatch }}" hint-placeholder-val="{{ false }}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 8px; flex-shrink: 0">
+          <button type="button" data-tap="" data-passthrough="" onMouseDown="{{ keepFocus }}" onClick="{{ uncheckAll }}" aria-description="Os itens voltam para os pendentes" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; text-align: center; cursor: pointer">Desmarcar todos</button>
+          <button type="button" data-tap="" data-passthrough="" onMouseDown="{{ keepFocus }}" onClick="{{ clearDone }}" aria-description="Apaga os itens concluídos" style="min-height: 44px; padding: 0 12px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; text-align: center; cursor: pointer">Limpar concluídos</button>
+        </div>
+      </sc-if>
+
       <sc-if value="{{ it.isItem }}" hint-placeholder-val="{{ true }}">
-        <div style="position: relative; border-radius: 14px; overflow: hidden">
+        <div style="display: grid; grid-template-rows: {{ it.wrapRows }}; opacity: {{ it.wrapOpacity }}; margin-bottom: {{ it.wrapMargin }}px; transition: {{ it.wrapTransition }}; flex-shrink: 0">
+        <div style="min-height: 0; overflow: hidden">
+        <div data-item-id="{{ it.id }}" onMouseDown="{{ it.mouseDown }}" style="position: relative; border-radius: 14px; overflow: hidden">
           <sc-if value="{{ it.showUnder }}" hint-placeholder-val="{{ false }}">
             <div style="position: absolute; top: 0; bottom: 0; left: 0; right: 0; display: flex">
-              <button type="button" onClick="{{ it.edit }}" tabIndex="{{ it.editTab }}" style="flex: 1; border: none; padding: 0 0 0 22px; background: #3D424D; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: flex-start; gap: 8px; cursor: pointer">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path><path d="M13.5 6.5l4 4"></path></svg>
+              <button type="button" data-tap="inset" data-swipe-action="" onClick="{{ it.edit }}" tabIndex="{{ it.editTab }}" aria-label="Editar item {{ it.text }}" style="flex: 1; border: none; padding: 0 0 0 20px; background: var(--color-action-edit); color: var(--color-on-color); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: flex-start; gap: 8px; cursor: pointer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
                 Editar
               </button>
-              <button type="button" onClick="{{ it.remove }}" tabIndex="{{ it.removeTab }}" style="flex: 1; border: none; padding: 0 22px 0 0; background: #B42318; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: flex-end; gap: 8px; cursor: pointer">
+              <button type="button" data-tap="inset" data-swipe-action="" onClick="{{ it.remove }}" tabIndex="{{ it.removeTab }}" aria-label="Apagar item {{ it.text }}" style="flex: 1; border: none; padding: 0 20px 0 0; background: var(--color-danger); color: var(--color-on-color); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; justify-content: flex-end; gap: 8px; cursor: pointer">
                 Apagar
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>
               </button>
             </div>
           </sc-if>
-          <div onPointerDown="{{ it.down }}" onPointerMove="{{ it.move }}" onPointerUp="{{ it.up }}" onPointerLeave="{{ it.up }}" onPointerCancel="{{ it.up }}" style="position: relative; box-sizing: border-box; min-height: 58px; background: {{ it.bg }}; border: 1px solid #E3E5EA; border-radius: 14px; padding: 6px 14px 6px 8px; display: flex; align-items: center; gap: 4px; transform: translateX({{ it.dx }}px); transition: {{ it.transition }}; touch-action: pan-y; user-select: none">
-            <button type="button" onClick="{{ it.toggle }}" aria-label="{{ it.toggleLabel }}" style="width: 44px; height: 44px; border: none; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0">
+          <div onPointerDown="{{ it.down }}" onPointerMove="{{ it.move }}" onPointerUp="{{ it.up }}" onPointerLeave="{{ it.cancel }}" onPointerCancel="{{ it.cancel }}" style="position: relative; box-sizing: border-box; min-height: 54px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 0; display: flex; align-items: stretch; transform: translateX({{ it.dx }}px); transition: {{ it.transition }}; touch-action: pan-y; user-select: none">
+            <button type="button" data-check="" data-zone="check" onClick="{{ it.toggle }}" aria-label="{{ it.toggleLabel }}" style="width: 52px; flex-shrink: 0; align-self: stretch; border: none; background: transparent; padding: 13px 0 0 8px; margin: 0; display: flex; align-items: flex-start; justify-content: center; cursor: pointer; box-sizing: border-box">
               <sc-if value="{{ it.done }}" hint-placeholder-val="{{ false }}">
                 <span style="width: 24px; height: 24px; border-radius: 12px; background: {{ it.color }}; display: flex; align-items: center; justify-content: center">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
                 </span>
               </sc-if>
               <sc-if value="{{ it.notDone }}" hint-placeholder-val="{{ true }}">
                 <span style="width: 24px; height: 24px; box-sizing: border-box; border-radius: 12px; border: 2px solid {{ it.color }}; display: block"></span>
               </sc-if>
             </button>
+            <span data-zone="inert" aria-hidden="true" style="width: 8px; flex-shrink: 0"></span>
             <sc-if value="{{ it.editing }}" hint-placeholder-val="{{ false }}">
-              <input type="text" ref="{{ editRef }}" value="{{ editText }}" onChange="{{ onEditText }}" onKeyDown="{{ onEditKey }}" onBlur="{{ saveEdit }}" enterKeyHint="done" aria-label="Editar item" style="flex: 1; min-width: 0; height: 40px; box-sizing: border-box; padding: 0 10px; border: 2px solid {{ it.color }}; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 16px; color: #16181D; user-select: text">
+              <div style="flex: 1; min-width: 0; padding: 4px 4px 4px 0; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px">
+                <textarea data-inline="" rows="1" ref="{{ editRef }}" value="{{ editText }}" onChange="{{ onEditText }}" onKeyDown="{{ onEditKey }}" onBlur="{{ saveEdit }}" enterKeyHint="done" aria-label="Editar item" style="flex: 1 1 160px; min-width: 160px; height: 42px; box-sizing: border-box; padding: 8px 12px; border: 2px solid {{ it.color }}; border-radius: 10px; background: var(--color-surface); font: inherit; font-size: 16px; line-height: 22px; color: var(--color-text); resize: none; overflow-y: hidden; user-select: text; display: block; margin: 0"></textarea>
+                <button type="button" data-tap="" onMouseDown="{{ keepFocus }}" data-edit-delete="" onPointerDown="{{ it.deleteDown }}" onClick="{{ it.removeFromEdit }}" aria-label="Apagar item {{ it.text }}" style="margin-left: auto; height: 44px; padding: 0 4px; border: none; border-radius: 10px; background: transparent; color: var(--color-danger-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer; flex-shrink: 0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-danger-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>
+                  Apagar
+                </button>
+              </div>
             </sc-if>
             <sc-if value="{{ it.notEditing }}" hint-placeholder-val="{{ true }}">
-              <span style="flex: 1; min-width: 0; font-size: 16px; line-height: 22px; color: {{ it.textColor }}; text-decoration: {{ it.deco }}">{{ it.text }}</span>
+              <span data-zone="edit" data-editzone="" role="button" tabIndex="0" aria-label="Editar item {{ it.text }}" onKeyDown="{{ it.editKey }}" style="flex: 1; min-width: 0; padding: 15px 12px 15px 0; font-size: 16px; line-height: 22px; color: {{ it.textColor }}; text-decoration: {{ it.deco }}; overflow-wrap: anywhere; cursor: text">{{ it.text }}</span>
             </sc-if>
           </div>
         </div>
+        </div>
+        </div>
       </sc-if>
     </sc-for>
-
-    <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
-      <p style="margin: 12px 0 0; font-size: 13px; line-height: 18px; color: #5B616E; text-align: center">Deslize um item para a direita para editar, para a esquerda para apagar.</p>
-    </sc-if>
   </div>
 
-  <div style="padding: 12px 16px 28px; background: #FFFFFF; border-top: 1px solid #E3E5EA; display: flex; gap: 10px; align-items: center">
-    <input type="text" ref="{{ draftRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onDraftKey }}" enterKeyHint="enter" aria-label="Novo item" placeholder="Digite e aperte Enter…" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D5D8DF; border-radius: 14px; background: #F4F5F7; font: inherit; font-size: 16px; color: #16181D">
-    <button type="button" onClick="{{ addItem }}" aria-label="Adicionar item" style="width: 48px; height: 48px; border: none; border-radius: 14px; background: {{ active.color }}; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; opacity: {{ addOpacity }}">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
-    </button>
+  <div style="position: relative; flex-shrink: 0">
+    <sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+      <div onMouseDown="{{ keepFocus }}" onPointerDown="{{ toastDown }}" onPointerMove="{{ toastMove }}" onPointerUp="{{ toastUp }}" onPointerLeave="{{ toastUp }}" onPointerCancel="{{ toastUp }}" style="position: absolute; left: 20px; right: 20px; bottom: calc(100% + 8px); z-index: 2; box-sizing: border-box; min-height: 48px; padding: 2px 4px 2px 16px; border-radius: 14px; background: var(--color-surface-inverse); color: var(--color-text-inverse); display: flex; align-items: center; gap: 8px; opacity: {{ toastOpacity }}; transform: translateX({{ toastDx }}px); transition: {{ toastTransition }}; touch-action: pan-y; user-select: none">
+        <span data-clamp="1" style="flex: 1; min-width: 0; font-size: 15px; line-height: 20px">{{ toastText }}</span>
+        <button type="button" data-tap="inverse" onMouseDown="{{ keepFocus }}" onClick="{{ undo }}" style="flex-shrink: 0; height: 44px; padding: 0 12px; border: none; border-radius: 10px; background: transparent; color: var(--color-text-inverse); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer">Desfazer</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ barNormal }}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 12px 16px 32px; background: var(--color-surface); border-top: 1px solid var(--color-border); display: flex; gap: 8px; align-items: center">
+      <input type="text" data-field="" ref="{{ draftRef }}" value="{{ draft }}" onChange="{{ onDraft }}" onKeyDown="{{ onDraftKey }}" onFocus="{{ draftFocus }}" onBlur="{{ draftBlur }}" enterKeyHint="enter" aria-label="Novo item" placeholder="Digite e aperte Enter…" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border-radius: 14px; background: var(--color-surface-sunken); font: inherit; font-size: 16px; line-height: 22px; color: var(--color-text)">
+      <button type="button" data-tap="" onMouseDown="{{ keepFocus }}" onClick="{{ addItem }}" disabled="{{ addDisabled }}" aria-label="Adicionar item" aria-description="{{ addHint }}" style="width: 48px; height: 48px; border: none; border-radius: 14px; background: {{ active.color }}; display: flex; align-items: center; justify-content: center; cursor: {{ addCursor }}; flex-shrink: 0; opacity: {{ addOpacity }}">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+      </button>
+    </div>
+    </sc-if>
+    <!-- SÓ PROTÓTIPO DE TESTE (D-023): faixa de anotação no lugar da barra do novo item (V3). -->
+    <sc-if value="{{ capOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 12px 16px 32px; background: var(--color-surface); border-top: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 4px">
+      <label for="campo-anotacao" style="display: flex; align-items: center; gap: 4px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-text-secondary)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+        Anotar na caixa de entrada
+      </label>
+      <div style="display: flex; gap: 8px; align-items: center">
+        <input id="campo-anotacao" type="text" data-field="" ref="{{ capRef }}" value="{{ capText }}" onChange="{{ onCapText }}" onKeyDown="{{ onCapKey }}" onBlur="{{ capBlur }}" enterKeyHint="done" placeholder="Anote e aperte Enter…" style="flex: 1; min-width: 0; height: 48px; box-sizing: border-box; border-radius: 14px; background: var(--color-surface-sunken); font: inherit; font-size: 16px; line-height: 22px; color: var(--color-text)">
+        <button type="button" data-tap="" onMouseDown="{{ keepFocus }}" onClick="{{ saveCapture }}" disabled="{{ capDisabled }}" aria-label="Guardar anotação" aria-description="{{ capHint }}" style="width: 48px; height: 48px; border: none; border-radius: 14px; background: var(--color-button-primary-bg); display: flex; align-items: center; justify-content: center; cursor: {{ capCursor }}; flex-shrink: 0; opacity: {{ capOpacity }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-button-primary-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+        </button>
+      </div>
+    </div>
+    </sc-if>
   </div>
 
 </div>
 </sc-if>
 
 <sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-direction: column; height: 844px; background: #FFFFFF">
-  <header style="padding: 44px 20px 8px; display: flex; align-items: center; justify-content: space-between">
-    <button type="button" onClick="{{ cancelNew }}" style="height: 44px; padding: 0 8px; margin-left: -8px; border: none; background: transparent; color: #16181D; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Cancelar</button>
+<div style="display: flex; flex-direction: column; height: 844px; background: var(--color-surface)">
+  <header style="padding: 56px 20px 8px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0">
+    <button type="button" data-tap="" onClick="{{ cancelNew }}" style="height: 44px; padding: 0 8px; margin-left: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer">Cancelar</button>
   </header>
-  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 28px">
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 8px 20px 24px; display: flex; flex-direction: column; gap: 24px">
     <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.5px">Nova lista</h1>
 
     <div style="display: flex; flex-direction: column; gap: 8px">
-      <label for="nome-lista" style="font-size: 14px; font-weight: 600; color: #3D424D">Nome</label>
-      <input id="nome-lista" type="text" value="{{ newName }}" onChange="{{ onNewName }}" onKeyDown="{{ onNewKey }}" placeholder="Ex.: Farmácia, Estudos, Casa" style="height: 52px; box-sizing: border-box; padding: 0 16px; border: 1px solid #D5D8DF; border-radius: 14px; background: #F4F5F7; font: inherit; font-size: 17px; color: #16181D">
+      <label for="nome-lista" style="font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-text-secondary)">Nome</label>
+      <input id="nome-lista" type="text" data-field="" ref="{{ nameRef }}" value="{{ newName }}" onChange="{{ onNewName }}" onKeyDown="{{ onNewKey }}" enterKeyHint="go" placeholder="Ex.: Farmácia, Estudos, Casa" style="height: 48px; box-sizing: border-box; border-radius: 14px; background: var(--color-surface-sunken); font: inherit; font-size: 16px; line-height: 22px; color: var(--color-text)">
+      <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-secondary)">Cor e ícone já escolhidos. Pode trocar.</p>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 12px">
-      <span style="font-size: 14px; font-weight: 600; color: #3D424D">Cor</span>
-      <div style="display: flex; gap: 14px; flex-wrap: wrap">
+      <span id="rotulo-cor" style="font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-text-secondary)">Cor</span>
+      <div role="radiogroup" aria-labelledby="rotulo-cor" style="display: flex; gap: 12px; flex-wrap: wrap">
         <sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="5">
-          <button type="button" onClick="{{ sw.pick }}" aria-label="{{ sw.name }}" aria-pressed="{{ sw.selected }}" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: {{ sw.hex }}; box-shadow: {{ sw.ring }}; cursor: pointer"></button>
+          <button type="button" data-tap="" role="radio" onClick="{{ sw.pick }}" aria-label="{{ sw.name }}" aria-checked="{{ sw.selected }}" style="width: 44px; height: 44px; border-radius: 22px; border: none; padding: 0; background: {{ sw.hex }}; box-shadow: {{ sw.ring }}; cursor: pointer"></button>
         </sc-for>
       </div>
     </div>
 
     <div style="display: flex; flex-direction: column; gap: 12px">
-      <span style="font-size: 14px; font-weight: 600; color: #3D424D">Ícone</span>
-      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px">
+      <span id="rotulo-icone" style="font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-text-secondary)">Ícone</span>
+      <div role="radiogroup" aria-labelledby="rotulo-icone" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
         <sc-for list="{{ iconChoices }}" as="ic" hint-placeholder-count="10">
-          <button type="button" onClick="{{ ic.pick }}" aria-label="{{ ic.name }}" aria-pressed="{{ ic.selected }}" style="height: 56px; border-radius: 14px; border: 1px solid {{ ic.border }}; background: {{ ic.bg }}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <button type="button" data-tap="" role="radio" onClick="{{ ic.pick }}" aria-label="{{ ic.name }}" aria-checked="{{ ic.selected }}" style="height: 56px; border-radius: 14px; border: 1px solid {{ ic.border }}; background: {{ ic.bg }}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="{{ ic.stroke }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.p0 }}"></path><path d="{{ ic.p1 }}"></path><path d="{{ ic.p2 }}"></path><path d="{{ ic.p3 }}"></path><path d="{{ ic.p4 }}"></path></svg>
           </button>
         </sc-for>
       </div>
     </div>
 
-    <div style="display: flex; flex-direction: column; gap: 10px">
-      <span style="font-size: 14px; font-weight: 600; color: #3D424D">Prévia</span>
-      <div style="border: 1px solid #E3E5EA; border-radius: 18px; padding: 16px; display: flex; align-items: center; gap: 14px; background: #F4F5F7">
-        <span style="width: 44px; height: 44px; border-radius: 14px; background: {{ newHex }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ newIconPaths.p0 }}"></path><path d="{{ newIconPaths.p1 }}"></path><path d="{{ newIconPaths.p2 }}"></path><path d="{{ newIconPaths.p3 }}"></path><path d="{{ newIconPaths.p4 }}"></path></svg>
-        </span>
-        <span style="display: flex; flex-direction: column; gap: 2px">
-          <span style="font-size: 17px; font-weight: 600">{{ previewName }}</span>
-          <span style="font-size: 14px; color: #5B616E">Vazia</span>
-        </span>
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span aria-hidden="true" style="font-size: 14px; line-height: 20px; font-weight: 600; color: var(--color-text-secondary)">Prévia</span>
+      <div>
+        <span data-sr="">{{ previewLabel }}</span>
+        <div aria-hidden="true" style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 18px; padding: 16px; display: flex; align-items: flex-start; gap: 12px">
+          <span style="width: 44px; height: 44px; border-radius: 14px; background: {{ newHex }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ newIconPaths.p0 }}"></path><path d="{{ newIconPaths.p1 }}"></path><path d="{{ newIconPaths.p2 }}"></path><path d="{{ newIconPaths.p3 }}"></path><path d="{{ newIconPaths.p4 }}"></path></svg>
+          </span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <span data-clamp="2" style="font-size: 17px; line-height: 22px; font-weight: 600">{{ previewName }}</span>
+            <span style="font-size: 14px; line-height: 20px; color: var(--color-text-secondary)">Sem itens</span>
+          </span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-text-secondary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 12px; flex-shrink: 0"><path d="m9 18 6-6-6-6"></path></svg>
+        </div>
       </div>
     </div>
   </div>
-  <div style="padding: 12px 20px 32px">
-    <button type="button" onClick="{{ createList }}" disabled="{{ createDisabled }}" style="width: 100%; height: 56px; border: none; border-radius: 16px; background: #16181D; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; opacity: {{ createOpacity }}">Criar e abrir lista</button>
+  <div style="padding: 12px 20px 32px; background: var(--color-surface); flex-shrink: 0">
+    <button type="button" data-tap="" onClick="{{ createList }}" disabled="{{ createDisabled }}" aria-description="{{ createHint }}" style="width: 100%; height: 56px; border: none; border-radius: 14px; background: var(--color-button-primary-bg); color: var(--color-button-primary-text); font: inherit; font-size: 16px; line-height: 22px; font-weight: 600; cursor: {{ createCursor }}; opacity: {{ createOpacity }}">Criar e abrir lista</button>
   </div>
 </div>
 </sc-if>
 
+<!-- SÓ PROTÓTIPO DE TESTE (D-023): folha "Mover para…" (V8). -->
+<sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 5; display: flex; flex-direction: column; justify-content: flex-end">
+    <div onClick="{{ closeSheet }}" aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: var(--color-surface-inverse); opacity: var(--opacity-disabled)"></div>
+    <div role="dialog" aria-modal="true" aria-labelledby="titulo-folha" onKeyDown="{{ sheetKey }}" style="position: relative; max-height: 80%; overflow-y: auto; background: var(--color-surface); border-radius: 18px 18px 0 0; padding: 12px 20px 32px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+        <h2 id="titulo-folha" tabIndex="-1" ref="{{ sheetTitleRef }}" style="margin: 0; font-size: 17px; line-height: 22px; font-weight: 600; outline: none">Mover para…</h2>
+        <button type="button" data-tap="" onClick="{{ closeSheet }}" style="height: 44px; padding: 0 8px; margin-right: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer">Fechar</button>
+      </div>
+      <p style="margin: 0 0 8px; max-height: 110px; overflow-y: auto; font-size: 16px; line-height: 22px; color: var(--color-text); overflow-wrap: anywhere">{{ sheetText }}</p>
+      <sc-for list="{{ sheetLists }}" as="dl" hint-placeholder-count="4">
+        <button type="button" data-tap="" onClick="{{ dl.move }}" aria-label="{{ dl.name }}" style="width: 100%; box-sizing: border-box; min-height: 56px; text-align: left; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; gap: 12px; font: inherit; color: var(--color-text); cursor: pointer; flex-shrink: 0">
+          <span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 10px; background: {{ dl.color }}; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-on-color)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ dl.icon.p0 }}"></path><path d="{{ dl.icon.p1 }}"></path><path d="{{ dl.icon.p2 }}"></path><path d="{{ dl.icon.p3 }}"></path><path d="{{ dl.icon.p4 }}"></path></svg>
+          </span>
+          <span data-clamp="2" aria-hidden="true" style="flex: 1; min-width: 0; font-size: 17px; line-height: 22px; font-weight: 600">{{ dl.name }}</span>
+        </button>
+      </sc-for>
+      <div style="border-top: 1px solid var(--color-border); margin-top: 8px; padding-top: 8px">
+        <button type="button" data-tap="" onClick="{{ deleteNote }}" aria-label="{{ sheetDeleteA11y }}" style="height: 44px; padding: 0 8px; margin-left: -8px; border: none; border-radius: 10px; background: transparent; color: var(--color-danger-text); font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; display: flex; align-items: center; gap: 4px; cursor: pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--color-danger-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path><line x1="10" x2="10" y1="11" y2="17"></line><line x1="14" x2="14" y1="11" y2="17"></line></svg>
+          Apagar anotação
+        </button>
+      </div>
+    </div>
+  </div>
+</sc-if>
+
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"tela":{"editor":"enum","options":["inicio","lista","nova"],"default":"inicio"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"tela":{"editor":"enum","options":["inicio","lista","nova"],"default":"inicio"},"movimento":{"editor":"enum","options":["normal","reduzido"],"default":"normal"},"variante":{"editor":"enum","options":["mvp","caixa"],"default":"mvp"},"$preview":{"width":390,"height":844}}'>
+// Protótipo do MVP (PO-007 a PO-012). Comportamento: docs/ux/PO-007-012-dentro-da-lista.md (UX-A) e
+// docs/ux/PO-009-011-inicio-e-nova-lista.md (UX-B). Visual: docs/ui/. Textos: docs/conteudo/PO-007-012-textos-mvp.md.
+// Nada é gravado: recarregar a página volta ao estado inicial e a dica de primeiro uso aparece de novo (F2).
+// A propriedade "movimento" (painel do canvas, fora da tela do app) simula "reduzir movimento".
+// A propriedade "variante" = "caixa" liga a VARIANTE DE TESTE da caixa de entrada (D-023, só T2b da F2;
+// docs/ux/PO-018-variante-caixa-de-entrada.md). Ela só é usada por VarianteCaixaEntrada.dc.html; com "mvp" (padrão)
+// nada da variante aparece. Tudo o que é da variante está marcado "SÓ PROTÓTIPO DE TESTE (D-023)".
 class Component extends DCLogic {
+  HOLD_MS = 1000;      // duration.done-hold
+  EXIT_MS = 250;       // duration.done-exit
+  TOAST_MS = 8000;     // duration.toast (mínimo)
+  FADE_MS = 150;       // duration.fast
+  SWIPE_MS = 180;      // duration.swipe
+  TOAST_SPACE = 56;    // altura do aviso (48) + space.xs
+
+  // Dados iniciais da F2 (plano PO-007-012 §8.3): sem "Mercado"; "Trabalho" com 3 pendentes e 2 concluídos (T6);
+  // "Viagem" pré-carregada (T2b); "Festa de sábado" tudo concluído e "Leituras" sem itens (pergunta extra da T6).
+  // Com estes dados, a Nova lista da T1 sugere cor Rosa e ícone Casa (D-PO-04), e não o carrinho.
   state = {
     screen: null,
     activeId: null,
@@ -205,42 +437,73 @@ class Component extends DCLogic {
     editingId: null,
     editText: '',
     draft: '',
+    draftFocused: false,
+    tipDismissed: false,
+    hold: {},
+    leaving: {},
+    settling: false,
+    toast: null,
+    toastShown: false,
+    toastDx: 0,
+    toastDragging: false,
+    announce: '',
+    // SÓ PROTÓTIPO DE TESTE (D-023)
+    inbox: [],
+    capOpen: false,
+    capText: '',
+    sheetId: null,
+    inboxAll: false,
     newName: '',
-    newColor: 'azul',
-    newIcon: 'carrinho',
+    newColor: null,
+    newIcon: null,
     nextId: 100,
     lists: [
-      { id: 'l1', name: 'Mercado', color: 'verde', icon: 'carrinho', items: [
-        { id: 'i1', text: 'Arroz', done: true },
-        { id: 'i2', text: 'Feijão', done: false },
-        { id: 'i3', text: 'Café', done: false },
-        { id: 'i4', text: 'Frutas da semana', done: false },
-        { id: 'i5', text: 'Detergente', done: true }
+      { id: 'l1', name: 'Trabalho', color: 'azul', icon: 'maleta', collapsed: false, items: [
+        { id: 'i1', seq: 1, text: 'Revisar proposta', done: false },
+        { id: 'i2', seq: 2, text: 'Responder e-mails', done: true },
+        { id: 'i3', seq: 3, text: 'Preparar reunião de sexta', done: false },
+        { id: 'i4', seq: 4, text: 'Atualizar planilha de custos', done: false },
+        { id: 'i5', seq: 5, text: 'Enviar relatório do mês', done: true }
       ] },
-      { id: 'l2', name: 'Trabalho', color: 'azul', icon: 'maleta', items: [
-        { id: 'i6', text: 'Revisar proposta', done: false },
-        { id: 'i7', text: 'Responder e-mails', done: true },
-        { id: 'i8', text: 'Preparar reunião de sexta', done: false }
+      { id: 'l2', name: 'Viagem', color: 'verde', icon: 'aviao', collapsed: false, items: [
+        { id: 'i6', seq: 6, text: 'Passaporte', done: false },
+        { id: 'i7', seq: 7, text: 'Reservar hotel', done: true },
+        { id: 'i8', seq: 8, text: 'Carregador do celular', done: false }
       ] },
-      { id: 'l3', name: 'Viagem', color: 'laranja', icon: 'aviao', items: [
-        { id: 'i9', text: 'Passaporte', done: false },
-        { id: 'i10', text: 'Carregador', done: false },
-        { id: 'i11', text: 'Reservar hotel', done: true }
+      { id: 'l3', name: 'Festa de sábado', color: 'laranja', icon: 'carrinho', collapsed: false, items: [
+        { id: 'i9', seq: 9, text: 'Gelo', done: true },
+        { id: 'i10', seq: 10, text: 'Copos', done: true },
+        { id: 'i11', seq: 11, text: 'Carvão', done: true }
       ] },
-      { id: 'l4', name: 'Leituras', color: 'roxo', icon: 'livro', items: [] }
+      { id: 'l4', name: 'Leituras', color: 'roxo', icon: 'livro', collapsed: false, items: [] },
+      // SÓ PROTÓTIPO DE TESTE (D-023): destino plausível para "pagar a conta de luz" (UX-C I4); não existe no MVP.
+      { id: 'l5', name: 'Casa', color: 'rosa', icon: 'casa', collapsed: false, variantOnly: true, items: [
+        { id: 'i12', seq: 12, text: 'Trocar a lâmpada da sala', done: false },
+        { id: 'i13', seq: 13, text: 'Consertar a torneira', done: false }
+      ] }
     ]
   };
 
+  focusName = true;
+  toastSeq = 0;
+
+  // ---------- estado: leitura do valor mais recente dentro de um mesmo evento ----------
+  set(patch) {
+    this._next = Object.assign({}, this._next || this.state, patch);
+    this.setState(patch);
+  }
+  cur() { return this._next || this.state; }
+
   palette() {
     return [
-      { id: 'azul', name: 'Azul', hex: '#2B59C3' },
-      { id: 'verde', name: 'Verde', hex: '#2F7D4F' },
-      { id: 'laranja', name: 'Laranja', hex: '#C2570C' },
-      { id: 'roxo', name: 'Roxo', hex: '#6D4BC2' },
-      { id: 'rosa', name: 'Rosa', hex: '#B83A75' }
+      { id: 'azul', name: 'Azul', hex: 'var(--color-list-blue)' },
+      { id: 'verde', name: 'Verde', hex: 'var(--color-list-green)' },
+      { id: 'laranja', name: 'Laranja', hex: 'var(--color-list-orange)' },
+      { id: 'roxo', name: 'Roxo', hex: 'var(--color-list-purple)' },
+      { id: 'rosa', name: 'Rosa', hex: 'var(--color-list-pink)' }
     ];
   }
-  // Ícones Lucide v0.460.0 (licença ISC), os mesmos de assets/icons/. Retângulos e círculos viraram paths.
+  // Ícones Lucide v0.460.0 (licença ISC), os mesmos de assets/icons/ (caminho B). Retângulos e círculos viraram paths.
   icons() {
     return [
       { id: 'carrinho', name: 'Carrinho', d: ['M7 21a1 1 0 1 0 2 0a1 1 0 1 0-2 0z', 'M18 21a1 1 0 1 0 2 0a1 1 0 1 0-2 0z', 'M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12'] },
@@ -262,219 +525,710 @@ class Component extends DCLogic {
   }
   hex(id) {
     const c = this.palette().find((p) => p.id === id);
-    return c ? c.hex : '#2B59C3';
+    return c ? c.hex : 'var(--color-list-blue)';
   }
+  colorName(id) { const c = this.palette().find((p) => p.id === id); return c ? c.name : ''; }
+  iconName(id) { const c = this.icons().find((p) => p.id === id); return c ? c.name : ''; }
   tela() { return this.props.tela ?? 'inicio'; }
-  currentScreen() {
-    return this.state.screen || this.tela();
+  isVariant() { return this.props.variante === 'caixa'; }
+  visibleLists() { const v = this.isVariant(); return this.cur().lists.filter((l) => v || !l.variantOnly); }
+  reduced() {
+    if (this.props.movimento === 'reduzido') return true;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
   }
+  currentScreen() { return this.cur().screen || this.tela(); }
   currentActiveId() {
-    if (this.state.activeId) return this.state.activeId;
-    return this.state.lists.length ? this.state.lists[0].id : null;
+    const s = this.cur();
+    if (s.activeId) return s.activeId;
+    if (this.isVariant()) return 'l2';   // a variante abre direto dentro de "Viagem" (T2b; UX-C I5)
+    const ls = this.visibleLists();
+    return ls.length ? ls[0].id : null;
   }
-  open(id) { this.setState({ screen: 'lista', activeId: id, draft: '', swipeId: null, swipeDx: 0, editingId: null }); }
-  exit() { this.saveEdit(); this.setState({ screen: 'inicio', draft: '', swipeId: null, swipeDx: 0, editingId: null }); }
+  activeList() { return this.cur().lists.find((l) => l.id === this.currentActiveId()); }
+  mapList(listId, fn) { return this.cur().lists.map((l) => (l.id === listId ? fn(l) : l)); }
+  mapActive(fn) { return this.mapList(this.currentActiveId(), fn); }
 
-  closeSwipe() { this.setState({ swipeId: null, swipeDx: 0, dragging: false }); }
+  // ---------- textos (W-1) ----------
+  contagem(pend, total) {
+    if (total === 0) return 'Sem itens';
+    if (pend === 0) return 'Tudo concluído';
+    return pend === 1 ? '1 pendente' : pend + ' pendentes';
+  }
+  // Anúncio de até 60 caracteres: corta o nome na última palavra inteira, sem "…" (W-1 §2).
+  fitName(name, max) {
+    if (name.length <= max) return name;
+    const cut = name.slice(0, max);
+    const sp = cut.lastIndexOf(' ');
+    return sp > 0 ? cut.slice(0, sp) : cut;
+  }
+  say(text) {
+    clearTimeout(this.sayTimer);
+    this.set({ announce: '' });
+    this.sayTimer = setTimeout(() => this.set({ announce: text }), 60);
+  }
+
+  // ---------- D-PO-04: primeira cor e primeiro ícone da ordem fixa usados pelo menor número de listas ----------
+  preselect(kind) {
+    const opts = kind === 'color' ? this.palette() : this.icons();
+    const lists = this.visibleLists();
+    let best = opts[0].id; let min = Infinity;
+    opts.forEach((o) => {
+      const n = lists.filter((l) => (kind === 'color' ? l.color : l.icon) === o.id).length;
+      if (n < min) { min = n; best = o.id; }
+    });
+    return best;
+  }
+
+  // ---------- navegação ----------
+  open(id) {
+    this.set({ screen: 'lista', activeId: id, draft: '', capOpen: false, capText: '', sheetId: null, swipeId: null, swipeDx: 0, editingId: null, editText: '', hold: {}, leaving: {}, toast: null, toastShown: false });
+  }
+  exit() {
+    this.saveCapture(true);
+    this.saveEdit();
+    this.flushHold();
+    clearTimeout(this.batchTimer);
+    if (this.batchApply) { const f = this.batchApply; this.batchApply = null; f(); }
+    this.clearToastTimers();
+    this.deletingFromEdit = 0;
+    this.set({ screen: 'inicio', draft: '', swipeId: null, swipeDx: 0, dragging: false, editingId: null, toast: null, toastShown: false, draftFocused: false, leaving: {} });
+  }
+  goNew() {
+    this.focusName = true;
+    this.set({ screen: 'nova', newName: '', newColor: null, newIcon: null });
+  }
+
+  // ---------- toque na linha (UX-A §3.1) ----------
+  // Cada toque na área da lista é avaliado aqui (o evento sobe da linha). Com algo aberto, o toque só fecha.
+  listDown(e) {
+    const s = this.cur();
+    const t = e.target;
+    const rowEl = t.closest ? t.closest('[data-item-id]') : null;
+    const rowId = rowEl ? rowEl.getAttribute('data-item-id') : null;
+    let consumed = false; let closeSame = false;
+    if (s.capOpen) {
+      // Variante: com a faixa aberta, um toque na lista só fecha a faixa (e guarda o texto).
+      this.saveCapture(false);
+      consumed = true;
+    } else if (t.closest && t.closest('[data-swipe-action]')) {
+      consumed = false;
+    } else if (s.swipeId) {
+      consumed = true;
+      if (rowId === s.swipeId) closeSame = true; else this.closeSwipe();
+    } else if (s.editingId) {
+      if (rowId === s.editingId && t.closest && (t.closest('textarea') || t.closest('[data-edit-delete]'))) consumed = false;
+      else if (t.closest && t.closest('[data-passthrough]')) { this.saveEdit(); consumed = false; }
+      else { this.saveEdit(); consumed = true; }
+    }
+    this.gesture = { consumed: consumed, closeSame: closeSame, t: Date.now() };
+  }
+  consumedTap() {
+    const g = this.gesture;
+    if (g && g.consumed && Date.now() - g.t < 1500) { this.gesture = null; return true; }
+    return false;
+  }
+  closeSwipeIfOpen() { if (this.cur().swipeId) this.closeSwipe(); }
+  closeSwipe() { this.set({ swipeId: null, swipeDx: 0, dragging: false }); }
   pointerDown(id, e) {
-    if (this.state.editingId === id) return;
-    if (this.state.swipeId && this.state.swipeId !== id) this.closeSwipe();
-    const base = this.state.swipeId === id ? this.state.swipeDx : 0;
-    this.drag = { id: id, x0: e.clientX, y0: e.clientY, base: base, moved: false };
+    const s = this.cur();
+    if (s.editingId === id) return;
+    const z = e.target.closest ? e.target.closest('[data-zone]') : null;
+    const base = s.swipeId === id ? s.swipeDx : 0;
+    this.drag = { id: id, x0: e.clientX, y0: e.clientY, base: base, moved: false, zone: z ? z.getAttribute('data-zone') : 'edit' };
   }
   pointerMove(id, e) {
     const d = this.drag;
     if (!d || d.id !== id) return;
     const dx = e.clientX - d.x0;
     if (!d.moved) {
-      if (Math.abs(dx) < 8) return;
+      if (Math.abs(dx) < 8) return;                                   // gesture.swipe.slop
       if (Math.abs(e.clientY - d.y0) > Math.abs(dx)) { this.drag = null; return; }
       d.moved = true;
+      if (this.gesture) this.gesture.closeSame = false;
     }
-    const v = Math.max(-140, Math.min(140, d.base + dx));
-    this.setState({ swipeId: id, swipeDx: v, dragging: true });
+    const v = Math.max(-140, Math.min(140, d.base + dx));            // gesture.swipe.max
+    this.set({ swipeId: id, swipeDx: v, dragging: true });
   }
-  pointerUp(id) {
+  pointerUp(id, cancel) {
     const d = this.drag;
     if (!d || d.id !== id) return;
     this.drag = null;
-    if (!d.moved) return;
-    this.justDragged = true;
-    setTimeout(() => { this.justDragged = false; }, 50);
-    const v = this.state.swipeDx;
-    const target = v > 56 ? 96 : v < -56 ? -96 : 0;
-    this.setState({ swipeId: target ? id : null, swipeDx: target, dragging: false });
+    if (d.moved) {
+      this.justDragged = true;
+      setTimeout(() => { this.justDragged = false; }, 50);
+      const v = this.cur().swipeDx;
+      const target = v > 56 ? 96 : v < -56 ? -96 : 0;                 // gesture.swipe.threshold / open
+      this.set({ swipeId: target ? id : null, swipeDx: target, dragging: false });
+      return;
+    }
+    if (cancel) return;
+    const g = this.gesture;
+    if (g && g.consumed) { if (g.closeSame) this.closeSwipe(); return; }
+    if (d.zone === 'edit') {
+      const it = this.findItem(id);
+      if (it) this.startEdit(it);
+    }
   }
+  findItem(id) { const l = this.activeList(); return l ? l.items.find((i) => i.id === id) : null; }
+
+  // ---------- edição no lugar (PO-008) ----------
   startEdit(item) {
-    this.setState({ editingId: item.id, editText: item.text, swipeId: null, swipeDx: 0, dragging: false });
+    this.set({ editingId: item.id, editText: item.text, swipeId: null, swipeDx: 0, dragging: false });
+    this.ensureVisible(item.id);
   }
   saveEdit() {
-    const id = this.state.editingId;
+    const s = this.cur();
+    const id = s.editingId;
     if (!id) return;
-    const t = this.state.editText.trim();
-    this.setState({
+    if (this.deletingFromEdit && Date.now() - this.deletingFromEdit < 1000) return;   // C1: "Apagar" na edição não salva antes
+    const t = s.editText.replace(/\s+/g, ' ').trim();
+    this.focusedFor = null;
+    this.set({
       editingId: null,
       editText: '',
-      lists: t ? this.mapActive((l) => ({ ...l, items: l.items.map((i) => (i.id === id ? { ...i, text: t } : i)) })) : this.state.lists
+      lists: t ? this.mapActive((l) => ({ ...l, items: l.items.map((i) => (i.id === id ? { ...i, text: t } : i)) })) : s.lists
     });
   }
-  mapActive(fn) {
-    const id = this.currentActiveId();
-    return this.state.lists.map((l) => (l.id === id ? fn(l) : l));
+  fitEdit(el) {
+    el.style.height = 'auto';
+    const h = el.scrollHeight + 4;                                    // + bordas de 2
+    el.style.height = Math.min(h, 130) + 'px';                         // até 5 linhas
+    el.style.overflowY = h > 130 ? 'auto' : 'hidden';
   }
+  ensureVisible(id) {
+    setTimeout(() => {
+      const c = this.listEl;
+      if (!c) return;
+      const el = c.querySelector('[data-item-id="' + id + '"]');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const cr = c.getBoundingClientRect();
+      const bottom = cr.bottom - (this.cur().toast ? this.TOAST_SPACE : 0);
+      if (r.top < cr.top) c.scrollTop -= (cr.top - r.top) + 8;
+      else if (r.bottom > bottom) c.scrollTop += (r.bottom - bottom) + 8;
+    }, 30);
+  }
+
+  // ---------- adição rápida (D-005) ----------
   addItem() {
-    const t = this.state.draft.trim();
+    const s = this.cur();
+    const t = s.draft.trim();
     if (!t) return;
-    const nid = 'i' + this.state.nextId;
-    this.setState({
-      nextId: this.state.nextId + 1,
+    const nid = 'i' + s.nextId;
+    this.set({
+      nextId: s.nextId + 1,
       draft: '',
-      lists: this.mapActive((l) => ({ ...l, items: [...l.items, { id: nid, text: t, done: false }] }))
+      lists: this.mapActive((l) => ({ ...l, items: [...l.items, { id: nid, seq: s.nextId, text: t, done: false }] }))
     });
     if (this.draftEl) this.draftEl.focus();
+    this.ensureVisible(nid);
   }
+
+  // ---------- concluir (PO-010): marcação na hora, 1 s no lugar, saída em grupo ----------
   toggle(itemId) {
     if (this.justDragged) return;
-    if (this.state.swipeId) { this.closeSwipe(); return; }
-    this.setState({ lists: this.mapActive((l) => ({ ...l, items: l.items.map((i) => (i.id === itemId ? { ...i, done: !i.done } : i)) })) });
-  }
-  remove(itemId) {
-    this.setState({ swipeId: null, swipeDx: 0, lists: this.mapActive((l) => ({ ...l, items: l.items.filter((i) => i.id !== itemId) })) });
-  }
-  createList() {
-    const n = this.state.newName.trim();
-    if (!n) return;
-    const id = 'l' + this.state.nextId;
-    this.setState({
-      nextId: this.state.nextId + 1,
-      lists: [...this.state.lists, { id: id, name: n, color: this.state.newColor, icon: this.state.newIcon, items: [] }],
-      screen: 'lista', activeId: id, newName: '', newColor: 'azul', newIcon: 'carrinho', draft: ''
+    if (this.consumedTap()) return;
+    const s = this.cur();
+    const list = this.activeList();
+    const item = list && list.items.find((i) => i.id === itemId);
+    if (!item) return;
+    clearTimeout(this.holdTimer);
+    clearTimeout(this.exitTimer);
+    const newDone = !item.done;
+    const hold = { ...s.hold };
+    if (itemId in hold) { if (hold[itemId] === newDone) delete hold[itemId]; }
+    else hold[itemId] = item.done;                                    // seção onde o item está agora
+    this.set({
+      hold: hold,
+      leaving: {},
+      lists: this.mapActive((l) => ({ ...l, items: l.items.map((i) => (i.id === itemId ? { ...i, done: newDone } : i)) }))
     });
+    if (Object.keys(hold).length) this.holdTimer = setTimeout(() => this.startExit(), this.HOLD_MS);
+    if (newDone) {
+      this.say(list.collapsed
+        ? 'Item concluído: ' + this.fitName(item.text, 22) + '. Vai para Concluídos.'
+        : 'Item concluído: ' + this.fitName(item.text, 44));
+    } else {
+      this.say('Item desmarcado: ' + this.fitName(item.text, 43));
+    }
   }
-  summary(done, total) {
-    if (total === 0) return 'Vazia';
-    if (done === total) return 'Tudo concluído';
-    return done + ' de ' + total + ' concluídos';
+  startExit() {
+    const ids = Object.keys(this.cur().hold);
+    if (!ids.length) return;
+    if (this.reduced()) { this.set({ hold: {}, leaving: {} }); return; }
+    const leaving = {};
+    ids.forEach((id) => { leaving[id] = true; });
+    this.set({ leaving: leaving });
+    this.exitTimer = setTimeout(() => this.settle({ hold: {}, leaving: {} }), this.EXIT_MS);
+  }
+  // Ao trocar de seção, o item chega sem animação: desliga a transição por um instante.
+  settle(patch) {
+    this.set(Object.assign({ settling: true }, patch));
+    clearTimeout(this.settleTimer);
+    this.settleTimer = setTimeout(() => this.set({ settling: false }), 60);
+  }
+  flushHold() {
+    clearTimeout(this.holdTimer);
+    clearTimeout(this.exitTimer);
+    this.settle({ hold: {}, leaving: {} });
+  }
+
+  // ---------- apagar e desfazer (PO-007) ----------
+  removeItem(itemId) {
+    const list = this.activeList();
+    const item = list && list.items.find((i) => i.id === itemId);
+    if (!item) return;
+    const hold = { ...this.cur().hold };
+    delete hold[itemId];
+    this.focusedFor = null;
+    this.set({
+      swipeId: null, swipeDx: 0, editingId: null, editText: '', hold: hold,
+      lists: this.mapActive((l) => ({ ...l, items: l.items.filter((i) => i.id !== itemId) }))
+    });
+    this.showToast('Item apagado: ' + item.text, 'Item apagado: ' + this.fitName(item.text, 27) + '. Dá para desfazer.', { type: 'restore', listId: list.id, items: [item] });
+  }
+  sortSeq(items) { return items.slice().sort((a, b) => a.seq - b.seq); }
+
+  // ---------- ações em lote (PO-012) ----------
+  batch(kind) {
+    if (this.consumedTap()) return;
+    this.saveEdit();
+    this.flushHold();
+    const list = this.activeList();
+    if (!list) return;
+    const done = list.items.filter((i) => i.done);
+    if (!done.length) return;
+    const ids = {};
+    done.forEach((i) => { ids[i.id] = true; });
+    const apply = () => {
+      if (kind === 'clear') {
+        this.settle({ leaving: {}, lists: this.mapList(list.id, (l) => ({ ...l, items: l.items.filter((i) => !ids[i.id]) })) });
+        const n = done.length;
+        const txt = n === 1 ? '1 item apagado' : n + ' itens apagados';
+        this.showToast(txt, txt + '. Dá para desfazer.', { type: 'restore', listId: list.id, items: done });
+      } else {
+        this.settle({ leaving: {}, lists: this.mapList(list.id, (l) => ({ ...l, items: l.items.map((i) => (ids[i.id] ? { ...i, done: false } : i)) })) });
+        const n = done.length;
+        const txt = n === 1 ? '1 item desmarcado' : n + ' itens desmarcados';
+        this.showToast(txt, txt + '. Dá para desfazer.', { type: 'recheck', listId: list.id, ids: Object.keys(ids) });
+      }
+    };
+    if (this.reduced()) { apply(); return; }
+    this.set({ leaving: ids });
+    this.batchApply = apply;
+    clearTimeout(this.batchTimer);
+    this.batchTimer = setTimeout(() => { const f = this.batchApply; this.batchApply = null; if (f) f(); }, this.EXIT_MS);
+  }
+
+  // ---------- aviso com "Desfazer" ----------
+  showToast(text, announce, undo) {
+    this.clearToastTimers();
+    const s = this.cur();
+    const replacing = !!(s.toast && s.toastShown);
+    const instant = replacing || this.reduced();
+    this.toastSeq += 1;
+    const seq = this.toastSeq;
+    this.toastRemaining = this.TOAST_MS;
+    this.toastPaused = false;
+    this.toastClockReady = false;
+    this.set({ toast: { text: text, undo: undo, seq: seq }, toastShown: instant, toastDx: 0, toastDragging: false });
+    this.say(announce);
+    if (!instant) this.toastFadeTimer = setTimeout(() => { if (this.toastSeq === seq) this.set({ toastShown: true }); }, 20);
+    // O tempo só conta com o aviso inteiro na tela.
+    this.toastReadyTimer = setTimeout(() => { if (this.toastSeq === seq) { this.toastClockReady = true; this.startToastClock(); } }, instant ? 0 : this.FADE_MS + 20);
+  }
+  startToastClock() {
+    if (this.toastPaused || !this.toastClockReady || !this.cur().toast) return;
+    clearTimeout(this.toastTimer);
+    this.toastStartAt = Date.now();
+    this.toastTimer = setTimeout(() => this.hideToast(0), this.toastRemaining);
+  }
+  pauseToast() {
+    if (this.toastPaused) return;
+    this.toastPaused = true;
+    if (this.toastTimer) {
+      clearTimeout(this.toastTimer);
+      this.toastTimer = null;
+      this.toastRemaining = Math.max(0, this.toastRemaining - (Date.now() - this.toastStartAt));
+    }
+  }
+  resumeToast() {
+    if (!this.toastPaused) return;
+    this.toastPaused = false;
+    this.startToastClock();
+  }
+  clearToastTimers() {
+    clearTimeout(this.toastTimer); clearTimeout(this.toastFadeTimer); clearTimeout(this.toastReadyTimer); clearTimeout(this.toastHideTimer);
+    this.toastTimer = null;
+  }
+  hideToast(dir) {
+    const s = this.cur();
+    if (!s.toast) return;
+    const seq = s.toast.seq;
+    this.clearToastTimers();
+    const r = this.reduced();
+    if (dir) this.set({ toastDx: dir * 420, toastDragging: false });
+    else this.set({ toastShown: false });
+    this.toastHideTimer = setTimeout(() => {
+      const c = this.cur();
+      if (c.toast && c.toast.seq === seq) this.set({ toast: null, toastShown: false, toastDx: 0 });
+    }, r ? 0 : (dir ? this.SWIPE_MS : this.FADE_MS));
+  }
+  undo() {
+    if (this.toastDragged) { this.toastDragged = false; return; }
+    const s = this.cur();
+    if (!s.toast) return;
+    this.saveEdit();
+    const u = s.toast.undo;
+    if (u.type === 'restore') {
+      const have = {};
+      this.cur().lists.forEach((l) => l.items.forEach((i) => { have[i.id] = true; }));
+      const back = u.items.filter((i) => !have[i.id]);
+      this.set({ lists: this.mapList(u.listId, (l) => ({ ...l, items: this.sortSeq(l.items.concat(back)) })) });
+    } else if (u.type === 'recheck') {
+      const ids = {};
+      u.ids.forEach((id) => { ids[id] = true; });
+      this.set({ lists: this.mapList(u.listId, (l) => ({ ...l, items: l.items.map((i) => (ids[i.id] ? { ...i, done: true } : i)) })) });
+    } else if (u.type === 'capture') {
+      // Variante: tira da caixa e reabre a faixa com o texto (UX-C §4.2).
+      this.set({ inbox: this.cur().inbox.filter((n) => n.id !== u.note.id), capOpen: true, capText: u.note.text, swipeId: null, swipeDx: 0 });
+      this.capFocus = true;
+    } else if (u.type === 'note') {
+      // Variante: devolve a anotação à caixa, na mesma posição, e tira o item da lista de destino (se houver).
+      const inbox = this.cur().inbox.filter((n) => n.id !== u.note.id);
+      inbox.splice(Math.min(u.index, inbox.length), 0, u.note);
+      const patch = { inbox: inbox };
+      if (u.listId) patch.lists = this.mapList(u.listId, (l) => ({ ...l, items: l.items.filter((i) => i.id !== u.itemId) }));
+      this.set(patch);
+    }
+    this.hideToast(0);
+  }
+  toastDown(e) {
+    this.pauseToast();
+    this.toastDragged = false;
+    this.tdrag = { x0: e.clientX, y0: e.clientY, moved: false };
+  }
+  toastMove(e) {
+    const d = this.tdrag;
+    if (!d) return;
+    const dx = e.clientX - d.x0;
+    if (!d.moved) {
+      if (Math.abs(dx) < 8) return;
+      if (Math.abs(e.clientY - d.y0) > Math.abs(dx)) { this.tdrag = null; return; }
+      d.moved = true;
+    }
+    this.set({ toastDx: dx, toastDragging: true });
+  }
+  toastUp() {
+    const d = this.tdrag;
+    this.tdrag = null;
+    if (d && d.moved) {
+      this.toastDragged = true;
+      setTimeout(() => { this.toastDragged = false; }, 50);
+      const dx = this.cur().toastDx;
+      if (Math.abs(dx) > 56) { this.hideToast(dx > 0 ? 1 : -1); return; }
+      this.set({ toastDx: 0, toastDragging: false });
+    }
+    this.resumeToast();
+  }
+
+  // ---------- SÓ PROTÓTIPO DE TESTE (D-023): caixa de entrada ----------
+  openCapture() {
+    const s = this.cur();
+    if (s.capOpen) { if (this.capEl) this.capEl.focus(); return; }
+    this.saveEdit();
+    this.capHadDraftFocus = s.draftFocused;
+    this.capFocus = true;
+    this.set({ capOpen: true, capText: '', swipeId: null, swipeDx: 0, dragging: false, draftFocused: false });
+  }
+  // Guarda a anotação (Enter, botão, toque fora, sair). Texto vazio só fecha a faixa.
+  saveCapture(leaving) {
+    const s = this.cur();
+    if (!s.capOpen) return;
+    const t = s.capText.trim();
+    if (!t) { this.set({ capOpen: false, capText: '' }); return; }
+    const note = { id: 'n' + s.nextId, text: t };
+    this.set({ nextId: s.nextId + 1, inbox: [note].concat(s.inbox), capOpen: false, capText: '' });
+    if (leaving) return;
+    this.showToast('Na caixa de entrada: ' + t, 'Anotação guardada na caixa de entrada. Dá para desfazer.', { type: 'capture', note: note });
+    if (this.capHadDraftFocus) {
+      this.capHadDraftFocus = false;
+      setTimeout(() => { if (this.draftEl) this.draftEl.focus(); }, 30);
+    }
+  }
+  noteById(id) { return this.cur().inbox.find((n) => n.id === id); }
+  moveNote(listId) {
+    const s = this.cur();
+    const note = this.noteById(s.sheetId);
+    const list = s.lists.find((l) => l.id === listId);
+    if (!note || !list) return;
+    const index = s.inbox.indexOf(note);
+    const iid = 'i' + s.nextId;
+    this.set({
+      nextId: s.nextId + 1,
+      sheetId: null,
+      inbox: s.inbox.filter((n) => n.id !== note.id),
+      lists: this.mapList(listId, (l) => ({ ...l, items: [...l.items, { id: iid, seq: s.nextId, text: note.text, done: false }] }))
+    });
+    this.showToast('Anotação movida para ' + list.name, 'Anotação movida para ' + this.fitName(list.name, 20) + '. Dá para desfazer.', { type: 'note', note: note, index: index, listId: listId, itemId: iid });
+  }
+  deleteNote() {
+    const s = this.cur();
+    const note = this.noteById(s.sheetId);
+    if (!note) return;
+    const index = s.inbox.indexOf(note);
+    this.set({ sheetId: null, inbox: s.inbox.filter((n) => n.id !== note.id) });
+    this.showToast('Anotação apagada: ' + note.text, 'Anotação apagada: ' + this.fitName(note.text, 23) + '. Dá para desfazer.', { type: 'note', note: note, index: index });
+  }
+
+  // ---------- Nova lista ----------
+  createList() {
+    const s = this.cur();
+    const n = s.newName.trim();
+    if (!n) return;
+    const id = 'l' + s.nextId;
+    const color = s.newColor || this.preselect('color');
+    const icon = s.newIcon || this.preselect('icon');
+    this.set({
+      nextId: s.nextId + 1,
+      lists: [...s.lists, { id: id, name: n, color: color, icon: icon, collapsed: false, items: [] }],
+      screen: 'lista', activeId: id, newName: '', newColor: null, newIcon: null, draft: '',
+      swipeId: null, swipeDx: 0, editingId: null, hold: {}, leaving: {}, toast: null, toastShown: false
+    });
   }
 
   renderVals() {
+    this._next = null;
     const s = this.state;
     const screen = this.currentScreen();
-    const lists = s.lists.map((l) => {
-      const done = l.items.filter((i) => i.done).length;
-      const total = l.items.length;
+    const reduced = this.reduced();
+
+    const variant = this.isVariant();
+    const lists = this.visibleLists().map((l) => {
+      const pend = l.items.filter((i) => !i.done).length;
+      const summary = this.contagem(pend, l.items.length);
       return {
         name: l.name,
         icon: this.iconPaths(l.icon),
         color: this.hex(l.color),
-        summary: this.summary(done, total),
-        pct: total ? Math.round((done / total) * 100) : 0,
+        summary: summary,
+        a11yLabel: l.name + ', ' + summary.charAt(0).toLowerCase() + summary.slice(1),
         open: () => this.open(l.id)
       };
     });
 
-    const raw = s.lists.find((l) => l.id === this.currentActiveId()) || { name: '', color: 'azul', icon: 'carrinho', items: [] };
+    const raw = s.lists.find((l) => l.id === this.currentActiveId()) || { id: '', name: '', color: 'azul', icon: 'carrinho', collapsed: false, items: [] };
     const color = this.hex(raw.color);
-    const doneCount = raw.items.filter((i) => i.done).length;
-    const total = raw.items.length;
-    const toItem = (i) => {
+    const pendCount = raw.items.filter((i) => !i.done).length;
+    // Seção em que cada item aparece: a de antes, enquanto está no 1 s de permanência.
+    const shownDone = (i) => ((i.id in s.hold) ? s.hold[i.id] : i.done);
+    const toRow = (i) => {
       const dx = s.swipeId === i.id ? s.swipeDx : 0;
       const editing = s.editingId === i.id;
+      const leaving = !!s.leaving[i.id];
       return {
-        isItem: true,
-        isHeader: false,
+        isItem: true, isHeader: false, isBatch: false, isAllDone: false,
+        id: i.id,
         text: i.text,
         color: color,
         done: i.done,
         notDone: !i.done,
         editing: editing,
         notEditing: !editing,
-        bg: i.done ? '#FAFAFB' : '#FFFFFF',
-        textColor: i.done ? '#6B7180' : '#16181D',
+        textColor: i.done ? 'var(--color-text-done)' : 'var(--color-text)',
         deco: i.done ? 'line-through' : 'none',
-        toggleLabel: (i.done ? 'Reabrir ' : 'Concluir ') + i.text,
+        toggleLabel: (i.done ? 'Desmarcar ' : 'Concluir ') + i.text,
         dx: dx,
         showUnder: dx !== 0,
-        transition: s.dragging && s.swipeId === i.id ? 'none' : 'transform 180ms ease',
+        transition: (s.dragging && s.swipeId === i.id) || reduced ? 'none' : 'transform ' + this.SWIPE_MS + 'ms ease',
+        wrapRows: leaving ? '0fr' : '1fr',
+        wrapOpacity: leaving ? 0 : 1,
+        wrapMargin: leaving ? -8 : 0,
+        wrapTransition: reduced || s.settling ? 'none' : 'grid-template-rows ' + this.EXIT_MS + 'ms ease, opacity ' + this.EXIT_MS + 'ms ease, margin-bottom ' + this.EXIT_MS + 'ms ease',
         editTab: dx > 0 ? 0 : -1,
         removeTab: dx < 0 ? 0 : -1,
+        mouseDown: (e) => { if (!e.target.closest || !e.target.closest('textarea')) e.preventDefault(); },
         down: (e) => this.pointerDown(i.id, e),
         move: (e) => this.pointerMove(i.id, e),
-        up: () => this.pointerUp(i.id),
+        up: () => this.pointerUp(i.id, false),
+        cancel: () => this.pointerUp(i.id, true),
         toggle: () => this.toggle(i.id),
         edit: () => this.startEdit(i),
-        remove: () => this.remove(i.id)
+        editKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.startEdit(i); } },
+        remove: () => this.removeItem(i.id),
+        deleteDown: () => { this.deletingFromEdit = Date.now(); },
+        removeFromEdit: () => { this.deletingFromEdit = 0; this.removeItem(i.id); }
       };
     };
-    const pendingRows = raw.items.filter((i) => !i.done).map(toItem);
-    const doneRows = raw.items.filter((i) => i.done).map(toItem);
-    const rows = doneRows.length ? pendingRows.concat([{ isHeader: true, isItem: false }], doneRows) : pendingRows;
+    const pendingRows = raw.items.filter((i) => !shownDone(i)).map(toRow);
+    const doneItems = raw.items.filter((i) => shownDone(i));
+    const hasSection = doneItems.length > 0;
+    const sectionOpen = !raw.collapsed;
+    let rows = pendingRows;
+    if (!pendingRows.length && hasSection) rows = [{ isAllDone: true, isItem: false, isHeader: false, isBatch: false }];
+    if (hasSection) {
+      rows = rows.concat([{ isHeader: true, isItem: false, isBatch: false, isAllDone: false }]);
+      if (sectionOpen) rows = rows.concat([{ isBatch: true, isItem: false, isHeader: false, isAllDone: false }], doneItems.map(toRow));
+    }
+    const doneN = doneItems.length;
+
+    const compact = !!s.editingId || s.draftFocused || s.capOpen;
+    const toast = s.toast;
+    const toastSpace = toast ? this.TOAST_SPACE : 0;
 
     const newName = s.newName.trim();
+    const newColor = s.newColor || this.preselect('color');
+    const newIcon = s.newIcon || this.preselect('icon');
 
     return {
+      announce: s.announce,
       isHome: screen === 'inicio',
       isList: screen === 'lista',
       isNew: screen === 'nova',
       lists: lists,
       noLists: lists.length === 0,
       countLabel: lists.length === 1 ? '1 lista' : lists.length + ' listas',
-      goNew: () => this.setState({ screen: 'nova', newName: '', newColor: 'azul', newIcon: 'carrinho' }),
+      goNew: () => this.goNew(),
 
+      // Cabeçalho compacto enquanto um campo está em foco (simula o teclado aberto), sem animação própria.
+      headerNormal: !compact,
+      headerCompactMvp: compact && !variant,
+      isVariant: variant,
+      notVariant: !variant,
       active: {
         name: raw.name,
         color: color,
         icon: this.iconPaths(raw.icon),
-        pct: total ? Math.round((doneCount / total) * 100) : 0,
-        progressLabel: this.summary(doneCount, total)
+        countLabel: this.contagem(pendCount, raw.items.length)
       },
+      listRef: (el) => { this.listEl = el; },
+      listDown: (e) => this.listDown(e),
+      listPadBottom: 24 + toastSpace,
+      toastSpace: toastSpace,
       rows: rows,
-      hasItems: total > 0,
-      isEmpty: total === 0,
+      isEmpty: raw.items.length === 0,
+      showTip: raw.items.length > 0 && !s.tipDismissed,
+      dismissTip: () => { if (this.consumedTap()) return; this.saveEdit(); this.set({ tipDismissed: true }); },
+      keepFocus: (e) => e.preventDefault(),
+      sectionOpen: sectionOpen,
+      sectionClosed: !sectionOpen,
+      doneTitle: 'Concluídos (' + doneN + ')',
+      doneA11yLabel: doneN === 1 ? 'Concluídos, 1 item' : 'Concluídos, ' + doneN + ' itens',
+      toggleSection: () => {
+        if (this.consumedTap()) return;
+        this.saveEdit();
+        this.set({ lists: this.mapActive((l) => ({ ...l, collapsed: !l.collapsed })) });
+      },
+      uncheckAll: () => this.batch('uncheck'),
+      clearDone: () => this.batch('clear'),
+
       editText: s.editText,
-      onEditText: (e) => this.setState({ editText: e.target.value }),
+      onEditText: (e) => { this.set({ editText: e.target.value.replace(/\n/g, ' ') }); this.fitEdit(e.target); },
       onEditKey: (e) => {
-        if (e.key === 'Enter') { e.preventDefault(); this.saveEdit(); }
-        if (e.key === 'Escape') this.setState({ editingId: null, editText: '' });
+        // Enter e Escape salvam (UX-A D8: não existe cancelar).
+        if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); this.saveEdit(); }
       },
       saveEdit: () => this.saveEdit(),
-      editRef: (el) => { if (el && document.activeElement !== el) el.focus(); },
+      editRef: (el) => {
+        if (!el) return;
+        this.fitEdit(el);
+        if (this.focusedFor !== s.editingId) {
+          this.focusedFor = s.editingId;
+          el.focus();
+          const n = el.value.length;
+          try { el.setSelectionRange(n, n); } catch (err) { /* nada */ }
+        }
+      },
+
+      hasToast: !!toast,
+      toastText: toast ? toast.text : '',
+      toastOpacity: s.toastShown ? 1 : 0,
+      toastDx: s.toastDx,
+      toastTransition: reduced || s.toastDragging ? 'none' : 'opacity ' + this.FADE_MS + 'ms ease, transform ' + this.SWIPE_MS + 'ms ease',
+      toastDown: (e) => this.toastDown(e),
+      toastMove: (e) => this.toastMove(e),
+      toastUp: () => this.toastUp(),
+      undo: () => this.undo(),
+
       draft: s.draft,
-      onDraft: (e) => this.setState({ draft: e.target.value }),
+      onDraft: (e) => this.set({ draft: e.target.value }),
       onDraftKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.addItem(); } },
+      draftFocus: () => this.set({ draftFocused: true }),
+      draftBlur: () => this.set({ draftFocused: false }),
       draftRef: (el) => { this.draftEl = el; },
       addItem: () => this.addItem(),
-      addOpacity: s.draft.trim() ? 1 : 0.5,
+      addDisabled: !s.draft.trim(),
+      addOpacity: s.draft.trim() ? 1 : 0.4,
+      addCursor: s.draft.trim() ? 'pointer' : 'default',
+      addHint: s.draft.trim() ? '' : 'Digite um item primeiro',
       askExit: () => this.exit(),
 
       newName: s.newName,
-      onNewName: (e) => this.setState({ newName: e.target.value }),
-      onNewKey: (e) => { if (e.key === 'Enter') this.createList(); },
-      cancelNew: () => this.setState({ screen: 'inicio' }),
+      nameRef: (el) => { if (el && this.focusName) { this.focusName = false; el.focus(); } },
+      onNewName: (e) => this.set({ newName: e.target.value }),
+      onNewKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.createList(); } },
+      cancelNew: () => this.set({ screen: 'inicio', newName: '', newColor: null, newIcon: null }),
       swatches: this.palette().map((p) => ({
         name: p.name,
         hex: p.hex,
-        selected: p.id === s.newColor,
-        ring: p.id === s.newColor ? '0 0 0 3px #FFFFFF, 0 0 0 5px ' + p.hex : 'none',
-        pick: () => this.setState({ newColor: p.id })
+        selected: p.id === newColor,
+        ring: p.id === newColor ? '0 0 0 3px var(--color-ring-gap), 0 0 0 5px ' + p.hex : 'none',
+        pick: () => this.set({ newColor: p.id, newIcon: newIcon })
       })),
-      newHex: this.hex(s.newColor),
-      newIconPaths: this.iconPaths(s.newIcon),
+      newHex: this.hex(newColor),
+      newIconPaths: this.iconPaths(newIcon),
       iconChoices: this.icons().map((ic) => {
-        const sel = ic.id === s.newIcon;
+        const sel = ic.id === newIcon;
         return Object.assign({
           name: ic.name,
           selected: sel,
-          bg: sel ? this.hex(s.newColor) : '#F4F5F7',
-          border: sel ? this.hex(s.newColor) : '#E3E5EA',
-          stroke: sel ? '#FFFFFF' : '#3D424D',
-          pick: () => this.setState({ newIcon: ic.id })
+          bg: sel ? this.hex(newColor) : 'var(--color-surface-sunken)',
+          border: sel ? this.hex(newColor) : 'var(--color-border)',
+          stroke: sel ? 'var(--color-on-color)' : 'var(--color-text-secondary)',
+          pick: () => this.set({ newIcon: ic.id, newColor: newColor })
         }, this.iconPaths(ic.id));
       }),
       previewName: newName || 'Nova lista',
+      previewLabel: 'Prévia: ' + (newName || 'sem nome') + ', cor ' + this.colorName(newColor) + ', ícone ' + this.iconName(newIcon) + ', sem itens',
       createList: () => this.createList(),
       createDisabled: !newName,
-      createOpacity: newName ? 1 : 0.4
+      createOpacity: newName ? 1 : 0.4,
+      createCursor: newName ? 'pointer' : 'default',
+      createHint: newName ? '' : 'Digite um nome primeiro',
+
+      // ---------- SÓ PROTÓTIPO DE TESTE (D-023) ----------
+      headerCompactVar: compact && variant,
+      openCapture: () => { this.closeSwipeIfOpen(); this.openCapture(); },
+      barNormal: !s.capOpen,
+      capOpen: !!s.capOpen,
+      capText: s.capText,
+      capRef: (el) => { this.capEl = el; if (el && this.capFocus) { this.capFocus = false; el.focus(); const n = el.value.length; try { el.setSelectionRange(n, n); } catch (err) { /* nada */ } } },
+      onCapText: (e) => this.set({ capText: e.target.value }),
+      onCapKey: (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); this.saveCapture(false); } },
+      capBlur: () => this.saveCapture(false),
+      saveCapture: () => this.saveCapture(false),
+      capDisabled: !s.capText.trim(),
+      capOpacity: s.capText.trim() ? 1 : 0.4,
+      capCursor: s.capText.trim() ? 'pointer' : 'default',
+      capHint: s.capText.trim() ? '' : 'Digite uma anotação primeiro',
+      showInbox: variant && s.inbox.length > 0,
+      inboxTitle: 'Caixa de entrada (' + s.inbox.length + ')',
+      inboxA11yTitle: s.inbox.length === 1 ? 'Caixa de entrada, 1 anotação' : 'Caixa de entrada, ' + s.inbox.length + ' anotações',
+      inboxRows: (s.inboxAll ? s.inbox : s.inbox.slice(0, 3)).map((n) => ({ text: n.text, open: () => this.set({ sheetId: n.id }) })),
+      inboxHasMore: !s.inboxAll && s.inbox.length > 3,
+      inboxMoreLabel: 'Mostrar todas (' + s.inbox.length + ')',
+      inboxMoreA11y: 'Mostrar as ' + s.inbox.length + ' anotações',
+      inboxShowAll: () => this.set({ inboxAll: true }),
+      homeToast: variant && screen === 'inicio' && !!toast,
+      homePadBottom: 24 + (variant && screen === 'inicio' && toast ? toastSpace : 0),
+      sheetOpen: variant && screen === 'inicio' && !!this.noteById(s.sheetId),
+      sheetText: (this.noteById(s.sheetId) || { text: '' }).text,
+      sheetDeleteA11y: 'Apagar anotação ' + (this.noteById(s.sheetId) || { text: '' }).text,
+      sheetLists: this.visibleLists().map((l) => ({ name: l.name, color: this.hex(l.color), icon: this.iconPaths(l.icon), move: () => this.moveNote(l.id) })),
+      sheetTitleRef: (el) => { if (el && this.sheetFocusFor !== s.sheetId) { this.sheetFocusFor = s.sheetId; el.focus(); } },
+      sheetKey: (e) => { if (e.key === 'Escape') { this.sheetFocusFor = null; this.set({ sheetId: null }); } },
+      closeSheet: () => { this.sheetFocusFor = null; this.set({ sheetId: null }); },
+      deleteNote: () => this.deleteNote()
     };
   }
 }

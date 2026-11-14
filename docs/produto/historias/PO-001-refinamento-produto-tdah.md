@@ -1,7 +1,7 @@
 # PO-001 – Refinamento do produto: viabilidade comercial e foco em pessoas com TDAH
 
 - **Tipo:** épico de descoberta
-- **Prioridade:** Must · **Esforço:** G · **Status:** em análise
+- **Prioridade:** Must · **Esforço:** G · **Status:** aceito (2026-11-05)
 - **Pedido do usuário (2026-11-04):** "quero que seja feita uma análise completa da ideia do produto, refine-a de forma que o produto seja comercialmente interessante. Ele deve funcionar melhor para quem tem TDAH."
 
 ## História
@@ -107,9 +107,28 @@ F2. Proponha um plano enxuto de pesquisa primária (ex.: 5 a 8 entrevistas com a
 7. **Framework visual** (independente desta história): Expo + Tamagui, React Native Paper ou outro?
 
 ## Documentos gerados
-- Pesquisa: _pendente_ (`docs/research/`)
-- Parecer de privacidade/riscos: _pendente_ (`docs/seguranca/privacidade/`)
-- Visão refinada: _pendente_ (`docs/produto/visao.md`)
+- Plano de design: [docs/design/planos/PO-001-refinamento-produto-tdah.md](../../design/planos/PO-001-refinamento-produto-tdah.md) (`lider-design`)
+- Pesquisa P1, mercado e monetização: [docs/research/PO-001-p1-mercado-monetizacao.md](../../research/PO-001-p1-mercado-monetizacao.md)
+- Pesquisa P2, TDAH e evidências: [docs/research/PO-001-p2-tdah-evidencias.md](../../research/PO-001-p2-tdah-evidencias.md)
+- **Relatório final (P3):** [docs/research/PO-001-pesquisa-tdah-mercado.md](../../research/PO-001-pesquisa-tdah-mercado.md) (`pesquisador-design`; aprovado pelo `lider-design` em 2026-11-05)
+- Parecer de privacidade e riscos: [docs/seguranca/privacidade/PO-001-parecer-posicionamento-tdah.md](../../seguranca/privacidade/PO-001-parecer-posicionamento-tdah.md) (`seguranca-privacidade`)
+- Parecer de UX: [docs/ux/PO-001-parecer-regras-tdah.md](../../ux/PO-001-parecer-regras-tdah.md) (`analista-ux`; Aprovado com ajustes)
+- Consolidação do PO (2026-11-05): [visao.md](../visao.md) v1.1 · [backlog.md](../backlog.md) · [roadmap.md](../roadmap.md) · [decisoes.md](../decisoes.md) (propostas PR-01 a PR-05, perguntas Q1 a Q18 e decisões D-013 a D-030)
+
+## Respostas às perguntas para o usuário (seção acima)
+As 7 perguntas originais foram incorporadas à lista única de [decisoes.md](../decisoes.md): 1 → Q2; 2 → Q1; 3 → Q4; 4 → Q10; 5 → Q3; 6 → Q5; 7 → Q7. Todas respondidas pelo usuário em 2026-11-05 (D-013 a D-030).
 
 ## Resultado do aceite
-_Pendente._
+**Conferência do `product-owner` em 2026-11-05: Aceito.** Os critérios 1 a 7 estão atendidos.
+
+| Critério | Resultado | Evidência |
+|---|---|---|
+| 1. Relatório responde a todas as perguntas (ou declara as não respondidas, com motivo), com fontes | **Atendido** | Relatório §4.1 a §4.6; não respondidas com motivo e destino no §7; fontes em P1, P2, no parecer e no §10. Conferido pelo `lider-design` (plano §7.2) e por mim. |
+| 2. Separa evidência, comunidade e inferência | **Atendido** | Rótulos [Ciência]/[Mercado]/[Comunidade]/[Diretriz]/[Inferência] e grau de confiança em todas as tabelas. |
+| 3. Pelo menos 8 concorrentes (pelo menos 4 de TDAH), com os campos pedidos | **Atendido** | P1 A4: 17 apps, 10 de TDAH; Google Play BR para 10 apps (§4.1.1). |
+| 4. As 7 regras com parecer e justificativa | **Atendido** | §4.2.4: D-004, D-005 e D-009 apoiadas; D-008 apoiada em parte; D-003 e D-007 sem evidência; D-006 contrariada. |
+| 5. Riscos com mitigação | **Atendido** | §4.5.4 (RC-01 a RC-14, RM-01 a RM-08, RD-01 a RD-04); gravidades legais conforme o parecer. |
+| 6. Visão refinada, backlog do MVP e roadmap | **Atendido** | visao.md v1.1, backlog.md e roadmap.md de 2026-11-05. Depois das decisões do usuário, as marcas "[Proposta – aguarda decisão]" foram trocadas pela decisão correspondente (D-013 a D-030). |
+| 7. O usuário confirma ou rejeita cada mudança de regra, com registro em decisoes.md | **Atendido** | Em 2026-11-05 o usuário respondeu: "tenho acesso a pessoas com TDAH e aceito todas as recomendações". Registro em decisoes.md: PR-01 e PR-02 aceitas (D-020, D-021), PR-03 vira hipótese a testar na F2 com D-003 mantida (D-023), PR-04 aceita (D-025), PR-05 aceita (D-026); Q1 a Q18 em D-013 a D-030. |
+
+**Épico encerrado.** O trabalho continua nos itens do [backlog](../backlog.md) (PO-002 a PO-027). Pendências do usuário que sobraram (framework, advogado(a), nome, D-003 depois da T2, preço) estão em [decisoes.md](../decisoes.md), seção "Decisões ainda pendentes do usuário". A sessão principal atualiza o CLAUDE.md com as regras revisadas.

@@ -39,6 +39,14 @@ Não use os outros modelos instalados (sem ajuste de segurança ou fracos em pt-
 - Revisão mecânica: ortografia, padronização de termos do glossário, listas de verificação.
 - Triagem de saídas de ferramentas (ex.: resumir `npm audit` ou logs) antes da análise.
 
+## Ferramenta exata antes do Ollama
+
+Quando a tarefa puder ser feita por uma ferramenta exata, use a ferramenta, não o Ollama. Isso vale principalmente para **extrair dados de código ou de arquivos estruturados** (cores, seletores, linhas, versões, listas de um JSON): use `grep`, `sed`, `jq` ou um script. Nas primeiras rodadas, o `qwen3:8b` errou nesse tipo de tarefa: omitiu ocorrências, trocou números de linha, inventou valores e duplicou elementos.
+
+O que funcionou bem: revisão ortográfica, resumo de texto corrido e extração literal curta de **prosa** (ex.: listar as perguntas de uma seção). Classificação de avaliações teve ~60% de erro: só delegue com amostra conferida antes.
+
+Se a chamada passar do tempo, divida a entrada em partes menores.
+
 ## O que NUNCA delegar
 
 - Decisões, pareceres, priorização, aprovações e aceites.
