@@ -15,8 +15,12 @@ Adulta, neutra e direta. O app informa o que aconteceu e o que dá para fazer; n
 7. **Nada de saúde:** nenhuma frase proibida do parecer §5.2; "TDAH" não aparece dentro do app.
 8. **Leitor de tela:** o rótulo diz a ação e o contexto ("Apagar item Leite") e não repete o papel nem o estado, que o sistema já fala.
 9. **Espaço:** todo texto tem limite; quando houver risco, existe uma versão curta.
+10. **Prazo sem pressa:** prazo é uma data fixa ("até 16 de dez.", "até hoje"), dita pelo que a pessoa pode fazer ("Dá para restaurar até lá"). Nunca contagem regressiva, horas, "expira" ou "última chance".
+11. **Saídas dizem o destino:** "Sair da lista" sai do modo foco; telas-filhas usam "Voltar à lista" / "Voltar ao Início". Nenhuma saída fala de salvar.
+12. **Só prometer o que é verdade:** "de vez" só onde o dado sai mesmo do aparelho; "ficam aqui por 30 dias" só se nunca sumir antes.
 
 ## Registro
 | Data | Mudança | Autor |
 |---|---|---|
 | 2026-11-05 | Criação (W-1) | `ux-writer` |
+| 2026-11-16 | Regras 10 a 12 (prazo, saídas, promessas), do W-3 | `ux-writer` |

@@ -37,7 +37,7 @@ Textos da contagem (W-1, conjunto único com o cabeçalho e a prévia): "1 pende
 | Variação | Diferenças |
 |---|---|
 | `default` (Início) | Como acima; tocável |
-| `preview` (Nova lista) | **Igual ao `default`** (fundo `color.surface`, borda, chevron, mesma regra de 2 linhas; I-11), mas **não tocável** (sem pressionado nem foco). Nome = digitado ou "Nova lista"; contagem fixa "Sem itens" |
+| `preview` (Nova lista e **Editar lista**) | **Igual ao `default`** (fundo `color.surface`, borda, chevron, mesma regra de 2 linhas; I-11), mas **não tocável** (sem pressionado nem foco). Nome = digitado ou "Nova lista"; contagem: "Sem itens" na criação, **contagem real** na edição (DO-4, UX-D E7) |
 
 ## Estados
 
@@ -54,6 +54,8 @@ Textos da contagem (W-1, conjunto único com o cabeçalho e a prévia): "1 pende
 - Ladrilho e chevron decorativos; cor e ícone não são anunciados.
 - Prévia: um único elemento, sem papel de botão, rótulo "Prévia: {nome}, cor {cor}, ícone {ícone}, sem itens" (W-1), atualizado a cada troca.
 - Alvo: o cartão inteiro (≥ 78). Contrastes: nome 17,76:1; contagem 6,21:1.
+
+**Identidade compartilhada (DO-4):** ladrilho + nome + linha secundária são a mesma peça do [cartão de lista na lixeira](cartao-de-lista-na-lixeira.md) (no app, um subcomponente `ListIdentity`). O cartão na lixeira é molécula própria porque não é tocável e tem botões dentro.
 
 ## Quando usar / quando não usar
 - Usar para cada lista no Início, na ordem de criação; e como prévia na Nova lista.

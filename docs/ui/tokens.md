@@ -1,6 +1,7 @@
 # Tokens
 
 > **Status:** DO-2 (2026-11-05). Tema **claro**: base do protótipo (DO-1) **com as inconsistências I-01 a I-16 decididas** pelo `lider-design` (plano PO-007-012 §5) e os tokens novos das regras D-020 a D-026. **Aplicados no protótipo pelo UI-1** (conferido no DO-3): as cores e as opacidades viraram variáveis CSS em `:root`; espaços, raios, tipografia e tamanhos ainda estão em px literais, com os valores dos tokens (ver [README](README.md#conferência-do-ui-1-do-3), D3-1). Tema **escuro**: **proposta** (PO-014), não aplicada.
+> **DO-4 (2026-11-16, MVP-2):** um token novo, `duration.tap-guard` (300ms); `space.2xl` sai da reserva (distância antes das ações de apagar no fim de uma tela); usos novos de `color.danger-text` e `color.text-secondary`. Nenhuma cor nova. Ver [historico](historico.md).
 > **Fonte dos valores:** `prototipo/Main.dc.html` (DO-1), CLAUDE.md "Visual", [UX-A](../ux/PO-007-012-dentro-da-lista.md), [UX-B](../ux/PO-009-011-inicio-e-nova-lista.md). Independente de framework.
 > **Medições:** contrastes pela fórmula do WCAG 2.x; larguras de texto medidas com a fonte Roboto (Google Fonts, eixo de peso) em 2026-11-05. Ver [padroes.md §11](padroes.md#11-limites-de-caracteres-e-medições).
 
@@ -60,7 +61,7 @@ Saíram: `gray-25` `#FAFAFB` (I-12, fundo de concluído) e `gray-450` `#8E95A3` 
 | `color.border-field` | `gray-500` | `gray-500` | Borda de campo de texto em repouso (**I-05 decidido**: era `gray-200`, 1,31:1) |
 | `color.fill-subtle` | `gray-100` | `gray-750` | Fundo do selo "Modo foco" e do cartão de dica |
 | `color.text` | `gray-900` | `gray-100` | Texto principal, títulos, botões de texto e seus ícones |
-| `color.text-secondary` | `gray-600` | `gray-400` | Contagens, rótulos de formulário, selo, título "Concluídos", estados vazios, chevrons, ícone não selecionado, **placeholder** (I-16) |
+| `color.text-secondary` | `gray-600` | `gray-400` | Contagens, rótulos de formulário, selo, título "Concluídos", estados vazios, chevrons, ícone não selecionado, **placeholder** (I-16); **DO-4:** botão `text` tom `muted` (acesso "Lixeira"), linhas de apoio de "Editar lista" e da lixeira, linha secundária do cartão na lixeira |
 | `color.text-done` | = `color.text-secondary` | = `color.text-secondary` | Texto do item concluído (riscado). **Alias** (ver §2.2) |
 | `color.text-inverse` | `gray-0` | `gray-900` | **Novo.** Texto e botão "Desfazer" sobre `surface-inverse` |
 | `color.on-color` | `gray-0` | `gray-0` | Texto e ícone sobre cor da lista, `danger` e `action-edit` |
@@ -68,7 +69,7 @@ Saíram: `gray-25` `#FAFAFB` (I-12, fundo de concluído) e `gray-450` `#8E95A3` 
 | `color.button-primary-text` | = `color.text-inverse` | = `color.text-inverse` | Texto e ícone do botão principal (alias) |
 | `color.action-edit` | `gray-700` | `gray-700` | Fundo da ação "Editar" do deslize |
 | `color.danger` | `red-700` | `red-700` | **Preenchimento** destrutivo: fundo da ação "Apagar" do deslize (com `on-color` por cima) |
-| `color.danger-text` | `red-700` | `red-400` | **Novo.** Texto e ícone destrutivos sobre superfície: botão "Apagar" da edição |
+| `color.danger-text` | `red-700` | `red-400` | Texto e ícone destrutivos sobre superfície: botão `text` tom `danger` ("Apagar" da edição do item; **DO-4:** "Apagar lista", "Apagar de vez", "Esvaziar lixeira"). Nunca para erro, prazo ou cobrança |
 | `color.ring-gap` | = `color.surface` | = `color.surface` | Folga do anel da amostra de cor (I-13: nunca `#FFFFFF` fixo) |
 | `color.focus-ring` | = `color.text` | = `color.text` | **Novo.** Anel de foco (I-14) |
 
@@ -111,7 +112,9 @@ Mínimos: **4,5:1** texto normal; **3:1** texto grande (≥ 24, ou ≥ 18,66 em 
 | `text-done` / `surface` | `#5B616E` | `#FFFFFF` | **6,21:1** | **6,0** | ✅ |
 | `text-inverse` / `surface-inverse` (aviso, botão principal) | `#FFFFFF` | `#16181D` | 17,76:1 | 4,5 | ✅ |
 | `surface-inverse` / `background` (aviso sobre a lista) | `#16181D` | `#F4F5F7` | 16,28:1 | 3,0 | ✅ |
-| `danger-text` / `surface` ("Apagar" da edição) | `#B42318` | `#FFFFFF` | 6,57:1 | 4,5 | ✅ |
+| `danger-text` / `surface` ("Apagar" da edição, "Apagar lista", "Apagar de vez", "Esvaziar lixeira") | `#B42318` | `#FFFFFF` | 6,57:1 | 4,5 | ✅ |
+| `danger-text` / `background` ("Esvaziar lixeira", sobre o fundo da lixeira; **DO-4**) | `#B42318` | `#F4F5F7` | 6,03:1 | 4,5 | ✅ |
+| `text-secondary` / `background` (acesso "Lixeira", tom `muted`; **DO-4**) | `#5B616E` | `#F4F5F7` | 5,70:1 | 4,5 | ✅ |
 | `on-color` / `danger` (deslize) | `#FFFFFF` | `#B42318` | 6,57:1 | 4,5 | ✅ |
 | `on-color` / `action-edit` | `#FFFFFF` | `#3D424D` | 10,07:1 | 4,5 | ✅ |
 | `border-field` / `surface-sunken` (I-05) | `#6B7180` | `#F4F5F7` | 4,48:1 | 3,0 | ✅ (era 1,31) |
@@ -143,6 +146,7 @@ Mínimos: **4,5:1** texto normal; **3:1** texto grande (≥ 24, ou ≥ 18,66 em 
 | `text-inverse` / `surface-inverse` | `#16181D` | `#EDEEF2` | 15,32:1 | 4,5 | ✅ |
 | `surface-inverse` / `background` | `#EDEEF2` | `#101216` | 16,17:1 | 3,0 | ✅ |
 | `danger-text` / `surface` | `#CF726B` | `#1A1D23` | 5,04:1 | 4,5 | ✅ (`red-700` daria 2,57:1 ❌) |
+| `danger-text` / `background` ("Esvaziar lixeira"; DO-4) | `#CF726B` | `#101216` | 5,60:1 | 4,5 | ✅ |
 | `on-color` / `danger` · `action-edit` | `#FFFFFF` | `#B42318` · `#3D424D` | 6,57 · 10,07:1 | 4,5 | ✅ |
 | `border-field` / `surface-sunken` · `surface` | `#6B7180` | `#101216` · `#1A1D23` | 3,84 · 3,46:1 | 3,0 | ✅ |
 
@@ -192,7 +196,7 @@ Removidos: `text.display` 30/36 (I-01) e `text.input-lg` 17 (I-09).
 | `space.md` | 16 | Padding de cartão, dica, campo e aviso; padding lateral da barra da lista |
 | `space.lg` | 20 | Margem lateral das telas (`space.screen`); recuo do texto das ações do deslize |
 | `space.xl` | 24 | Gap entre blocos da Nova lista; fim da área rolável; padding vertical da linha "tudo concluído" |
-| `space.2xl` | 32 | (reserva) |
+| `space.2xl` | 32 | **DO-4:** distância mínima entre o conteúdo comum e uma ação de apagar no fim da tela (prévia → "Apagar lista"; último cartão → "Esvaziar lixeira") |
 | `space.3xl` | 48 | Estado vazio (Início e lista) |
 
 Alias: `space.screen` = `space.lg` (20).
@@ -278,10 +282,11 @@ Removidos: `size.control-sm` 40 (o campo de edição agora tem altura derivada, 
 | Token | Valor | Onde |
 |---|---|---|
 | `duration.instant` | 0 | Troca do cabeçalho normal ↔ compacto; entrada e saída da dica; item chegando a "Concluídos"; recolher/abrir a seção |
-| `duration.fast` | 150ms | Aviso entrando e saindo (só opacidade) |
+| `duration.fast` | 150ms | Aviso entrando e saindo (só opacidade); **DO-4:** cartão saindo da lixeira (restaurar, apagar de vez) e cartão devolvido entrando no Início ("Desfazer"), só opacidade |
 | `duration.swipe` | 180ms | Item abrindo/voltando após o deslize; aviso saindo pelo deslize |
 | `duration.done-exit` | 250ms | **Novo.** Saída do item que mudou de seção (opacidade 1 → 0 e altura → 0 juntas) |
 | `duration.done-hold` | 1000ms | **Novo.** Tempo que o item marcado/desmarcado fica no lugar; recomeça a cada nova marcação (UX-A D10) |
+| `duration.tap-guard` | 300ms | **Novo (DO-4).** Depois de "Restaurar" ou "Apagar de vez" na lixeira, os toques nos cartões são ignorados por esse tempo, para o cartão que sobe não "herdar" um toque duplo (UX-E L11) |
 | `duration.toast` | 8000ms (mínimo) | **Novo.** Tempo do aviso: o maior entre 8 s e o "Tempo para agir" do Android; pausa enquanto o dedo está no aviso; **sem limite com leitor de tela ativo** (UX-A D1) |
 | `easing.standard` | `cubic-bezier(0.25, 0.1, 0.25, 1)` | Todas as transições (= `ease` do CSS; no RN, `Easing.bezier(0.25, 0.1, 0.25, 1)`, **não** `Easing.ease`, que é outra curva) |
 | `gesture.swipe.slop` | 8 | Deslocamento mínimo para começar um deslize (item e aviso) |
@@ -301,6 +306,7 @@ Android "Remover animações" / iOS "Reduzir movimento" (`AccessibilityInfo.isRe
 | `duration.fast`, `duration.swipe`, `duration.done-exit` | 0 (vai direto ao estado final) |
 | `duration.done-hold` | **Mantém 1000ms** (é o que torna a marcação perceptível; UX-A §4.4) |
 | `duration.toast` | Mantém |
+| `duration.tap-guard` | **Mantém 300ms** (protege contra toque duplo, não é animação) |
 
 ### 9.2 Pressionado e foco (regra para todo tocável)
 - **Pressionado:** `opacity.pressed` no elemento inteiro, só enquanto o dedo está nele. Dentro de área rolável, não mostrar pressionado se o gesto virar rolagem ou deslize (no RN, `Pressable` dentro de `ScrollView` já cancela).

@@ -1,6 +1,6 @@
 # Átomo: Selo
 
-> **Status:** DO-2 (2026-11-05): cor `text-secondary` (I-02), gap na escala (I-07), oculto no cabeçalho compacto.
+> **Status:** DO-2 (2026-11-05): cor `text-secondary` (I-02), gap na escala (I-07), oculto no cabeçalho compacto. **DO-4 (2026-11-16):** muda de lugar, da linha de navegação para a **linha de contagem**, à direita (plano MVP-2 §9.2 ponto 1); o componente não muda.
 
 **Objetivo:** informar um estado da tela, sem ação. Hoje há um só: "Modo foco", lembrando que só esta lista está acessível (D-003).
 
@@ -30,4 +30,4 @@ Só o normal. **Não é tocável** (é um `span`, sem ação).
 - Não usar para ação nem para contagem.
 
 ## Onde aparece
-Dentro da lista, cabeçalho **normal**, à direita de "Sair da lista". **Oculto no cabeçalho compacto** (teclado aberto).
+Dentro da lista, cabeçalho **normal**, **na linha de contagem, à direita** (MVP-2; antes ficava à direita de "Sair da lista"). Com fonte de 150% ou mais, desce para baixo da contagem, à direita ([cabeçalho da lista](../organismos/cabecalho-da-lista.md)). **Oculto no cabeçalho compacto** (teclado aberto). Hoje no protótipo: ainda na linha de navegação (UI-3 muda).

@@ -25,6 +25,10 @@ Estilo (`text.*`) + cor (`color.text*`) + papel de acessibilidade quando for tí
 | Texto da dica | `text.callout` | `color.text` | — |
 | Mensagem do aviso | `text.callout` | `color.text-inverse` | — |
 | Selo | `text.caption-strong` | `color.text-secondary` | — |
+| **DO-4:** título "Editar lista" e "Lixeira" | `text.title` | `color.text` | título nível 1 |
+| **DO-4:** linha de apoio ("As mudanças valem na hora.", linha do prazo da lixeira) | `text.footnote` | `color.text-secondary` | — |
+| **DO-4:** linha secundária do cartão na lixeira ("3 itens · até 16 de dez.", "até hoje" no mesmo estilo) | `text.footnote` | `color.text-secondary` | — |
+| **DO-4:** estado vazio do Início e da lixeira | `text.callout`, centralizado | `color.text-secondary` | — |
 
 Saíram: título `text.display`, "Concluídos" em `text.overline` e dica do rodapé em `text.caption`.
 

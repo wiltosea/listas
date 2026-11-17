@@ -4,6 +4,10 @@
 >
 > **Atualização 2026-11-05 (tarde):** histórias completas de PO-007 a PO-012 e PO-018 escritas (status "pronto para análise"); lacunas apontadas pelo `lider-design` registradas como PO-028, PO-029 e PO-030 (ver "Lacunas de escopo"), com a pergunta P-06 ao usuário.
 >
+> **Atualização 2026-11-16:** o usuário pediu "uma opção de renomear ou apagar uma lista" (D-035). PO-028 e PO-029 já existiam como ideia (lacunas de escopo); viraram histórias completas, Must da 1.0 (D-PO-05), e são as próximas a entrar em design, em paralelo ao teste em aparelho. Perguntas ao usuário: P-07, P-10, P-11 e P-12 ([decisoes.md](decisoes.md)). P-06 continua aberta só para PO-030, PO-004 e PO-013.
+>
+> **Atualização 2026-11-16 (tarde):** o usuário respondeu P-07, P-10, P-11 e P-12 (D-036 a D-039). Em P-12 ele escolheu uma **lixeira de listas**, que virou a história própria **PO-031** (Must, G; D-PO-06). PO-029 e PO-031 saem juntas na 1.0. L-1 a L-3 respondidas no mesmo dia (D-040 a D-042): 30 dias, apagar de vez com desfazer, acesso pelo Início.
+>
 > **Atualização 2026-11-05 (noite):** o usuário decidiu o framework visual (D-031: `StyleSheet` + tokens em TypeScript), os ícones (D-032: `lucide-react-native` com versão fixada, hoje 1.69.0; lixeira `trash`), o limite do nome da lista (D-033: 40 caracteres, contador a partir de 30) e o nome da caixa da variante de teste (D-034: "Caixa de entrada"). PO-002 sai do bloqueio.
 
 Status possíveis: ideia, pronto para análise, em análise, em design, em implementação, aceito, descartado.
@@ -25,9 +29,10 @@ O arquivo de cada história em `historias/` é criado quando o item passa para "
 | PO-003 | Núcleo: Início, Dentro da lista e Nova lista, conforme o protótipo e as regras vigentes | Must | G | ideia | PO-002; regras revisadas D-020 a D-026 (protótipo atualizado) |
 | PO-007 | Desfazer depois de apagar (D-020, D-021) — [história](historias/PO-007-desfazer-apagar.md) | Must | M | pronto para análise | PO-003 |
 | PO-008 | Caminho visível para editar e apagar + dica no primeiro uso (o deslize vira atalho) (D-020) — [história](historias/PO-008-editar-apagar-visivel.md) | Must | M | pronto para análise | PO-003, PO-007 |
-| PO-030 | Primeiro uso: Início sem nenhuma lista ⏳ P-06 (entra no MVP?) | Must (recomendado) | P | ideia | PO-003; plano de design próprio (MVP-2) |
-| PO-028 | Editar a lista: nome, cor e ícone ⏳ P-06 | Must (recomendado) | M | ideia | PO-003; plano de design próprio (MVP-2) |
-| PO-029 | Apagar uma lista, com desfazer ⏳ P-06, P-07 | Must (recomendado) | M | ideia | PO-007; plano de design próprio (MVP-2) |
+| PO-030 | Primeiro uso: Início sem nenhuma lista ⏳ P-06 (entra no MVP?). Parte do texto neutro do Início vazio do MVP-2 e pode revê-lo (D-PO-07) | Must (recomendado) | P | ideia | PO-003; plano de design próprio (MVP-2) |
+| PO-028 | Editar a lista: nome, cor e ícone, de dentro da lista (D-035, D-036, D-038) — [história](historias/PO-028-editar-lista.md) | Must | M | pronto para análise (2026-11-16) | PO-003 (feito); plano de design MVP-2 |
+| PO-029 | Apagar uma lista: vai para a lixeira, com aviso "Desfazer" (D-035, D-036, D-037, D-039) — [história](historias/PO-029-apagar-lista.md) | Must | M | pronto para análise (revista em 2026-11-16) | PO-007 (feito), PO-031 (sai junto); plano de design MVP-2 |
+| PO-031 | Lixeira de listas: restaurar, apagar de vez, prazo (D-039 a D-042, D-PO-06) — [história](historias/PO-031-lixeira-de-listas.md) | Must | G | pronto para análise (2026-11-16) | PO-029; plano de design MVP-2 |
 | PO-004 | Tela "Sobre": aviso da licença Lucide (ISC + trecho MIT do Feather, D-032), aviso "não é dispositivo médico" e link da política de privacidade | Must | P | ideia (precisa de plano de design próprio: MVP-2) | PO-003 |
 | PO-015 | Política de privacidade e ficha das lojas conforme o checklist do parecer §5.4 | Must | M | ideia | D-015, D-016; PO-016 |
 | PO-016 | Nome e marca do app (D-030) ⏳ escolha do nome | Must | P | ideia | D-016 |
@@ -36,7 +41,7 @@ O arquivo de cada história em `historias/` é criado quando o item passa para "
 | PO-009 | Pendentes de cada lista no Início, no lugar de "X de Y" (D-024) — [história](historias/PO-009-pendentes-no-inicio.md) | Should | P | pronto para análise | PO-003 |
 | PO-010 | Retorno ao concluir e seção "Concluídos" recolhível, com contagem (D-025) — [história](historias/PO-010-concluir-e-concluidos.md) | Should | P | pronto para análise | PO-003 |
 | PO-012 | Limpar concluídos e recomeçar lista, com desfazer (D-021) — [história](historias/PO-012-limpar-concluidos-recomecar.md) | Should | M | pronto para análise | PO-007, PO-010 |
-| PO-013 | Exportar minhas listas (texto, pelo "compartilhar" do sistema) | Should | M | ideia (precisa de plano de design próprio: MVP-2) | PO-003 |
+| PO-013 | Exportar minhas listas (texto, pelo "compartilhar" do sistema). "Exportar esta lista" fica em "Editar lista", acima da divisória de "Apagar lista" (D-PO-07) | Should | M | ideia (precisa de plano de design próprio: MVP-2) | PO-003 |
 | PO-011 | Cor e ícone padrão variados na criação (D-026) — [história](historias/PO-011-cor-icone-padrao-variados.md) | Could | P | pronto para análise | PO-003 |
 | PO-014 | Modo escuro (acompanha o tema do sistema) | Could | M | ideia | PO-003; tokens do `design-ops` |
 
@@ -96,6 +101,8 @@ O plano de design [PO-007-012](../design/planos/PO-007-012-mvp-regras-revisadas.
 | PO-030 Primeiro uso | Alto: é a primeira tela de **todo** usuário; hoje o app real abriria vazio e sem orientação | P | abandono no primeiro minuto | **Must** |
 | PO-029 Apagar lista | Alto: sem ela as listas só se acumulam (cobrança, visão §9) e não há como apagar os próprios dados sem desinstalar | M | abandono; avaliação ruim na loja | **Must** |
 | PO-028 Editar lista | Médio a alto: erro de digitação no nome fica para sempre; com PO-011, a pessoa aceita o padrão e não consegue mudar depois | M | frustração; recriar lista | **Must** (pode cair para Should se o prazo apertar; ficaria para a 1.1) |
+
+**Atualização 2026-11-16:** PO-028 e PO-029 saíram desta pendência: o usuário pediu as duas (D-035) e elas viraram Must da 1.0 (D-PO-05). Ordem dentro da fase 1: (1) teste do MVP em aparelho e correções, que valida o núcleo sobre o qual as duas são construídas; (2) PO-029 e PO-028, com design já em paralelo ao item 1; (3) os demais itens de lançamento. PO-029 vem antes de PO-028 se for preciso escolher, porque sem ela não há como tirar uma lista nem apagar os próprios dados; PO-028 tem alternativa ruim, mas existente (recriar a lista). **Revisão 2026-11-16 (D-039, D-PO-06):** a lixeira (PO-031, G) entrou junto com a PO-029; o par PO-029 + PO-031 é o maior item da fase. Na implementação, a PO-028 (menor e sem pendências) pode vir primeiro; o par vem em seguida, e a 1.0 não sai com a PO-029 sem a PO-031.
 
 **Recomendação (⏳ P-06, decisão do usuário):** os três **entram no MVP 1.0**, junto com PO-004 e PO-013, num **segundo plano de design ("MVP-2")** que começa depois da conferência da UX-A/UX-B do plano atual, para não atrasá-lo. Motivo: são pequenos, não mudam regras (exceto P-07) e um app de listas que não deixa apagar nem renomear uma lista recebe avaliação ruim logo no lançamento.
 

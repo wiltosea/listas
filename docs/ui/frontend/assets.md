@@ -1,74 +1,70 @@
 # Assets: ícones, fontes, imagens e licenças
 
-> **Status:** inventário do estado atual + estratégia de ícones em **dois caminhos** (§3, DO-2), com a recomendação do DO-1 como proposta (aguarda o usuário junto com a escolha do framework, Q7). Verificação feita em 2026-11-05.
+> **Status:** atualizado no **DO-4 (2026-11-16)**. A versão dos ícones está **decidida pelo usuário**: caminho A, `lucide-react-native` com versão exata fixada, hoje **1.69.0** (D-032, 2026-11-05; CLAUDE.md "Plataforma e stack"). A lixeira é `trash`. Os três lugares estão na mesma versão desde 2026-11-16: o app (`mobile/`, pacote), o protótipo (UI-0) e `assets/icons/` com o `LICENSE` (UI-0b).
 > Quem adiciona ou troca arquivos no projeto é o responsável pela implementação (`dev-react-native` / `designer-ui`), não o `design-ops`.
 
 ## 1. Ícones das listas
 
-Os 10 ícones da D-008. Arquivos em `assets/icons/`, SVG 24 × 24, traço 2, cabeçalho `@license lucide-static v0.460.0 - ISC`.
+Os 10 ícones da D-008 / D-032. Arquivos em `assets/icons/`, SVG 24 × 24, traço 2, cabeçalho `@license lucide-static v1.69.0 - ISC`.
 
-| Id no protótipo | Nome na tela | Arquivo / nome Lucide | Componente em `lucide-react-native` 1.69.0 | Nome existe em 1.69.0? | Desenho igual ao v0.460.0? |
-|---|---|---|---|---|---|
-| `carrinho` | Carrinho | `shopping-cart` | `ShoppingCart` | ✅ | ❌ **redesenhado** (rodas maiores, cesto em duas partes) |
-| `maleta` | Maleta | `briefcase` | `Briefcase` | ✅ | ✅ idêntico |
-| `aviao` | Avião | `plane` | `Plane` | ✅ | ✅ idêntico |
-| `livro` | Livro | `book-open` | `BookOpen` | ✅ | ❌ **redesenhado** (lombada mais longa, curvas diferentes) |
-| `casa` | Casa | `house` | `House` | ✅ | ≈ diferença só de arredondamento (`5.999` → `6`), visualmente igual |
-| `coracao` | Coração | `heart` | `Heart` | ✅ | ❌ **redesenhado** (ponta inferior arredondada) |
-| `haltere` | Haltere | `dumbbell` | `Dumbbell` | ✅ | ❌ **espelhado** (agora inclinado para o outro lado) |
-| `formatura` | Estudos | `graduation-cap` | `GraduationCap` | ✅ | ✅ idêntico |
-| `remedio` | Remédio | `pill` | `Pill` | ✅ | ✅ idêntico |
-| `presente` | Presente | `gift` | `Gift` | ✅ | ❌ **redesenhado** (laço menor, tampa 1px mais alta, caixa mais larga) |
+| Id no protótipo | Nome na tela | Arquivo / nome Lucide | Componente em `lucide-react-native` 1.69.0 | Mudou em relação à antiga 0.460.0? |
+|---|---|---|---|---|
+| `carrinho` | Carrinho | `shopping-cart` | `ShoppingCart` | sim, redesenhado (rodas maiores, cesto em duas partes) |
+| `maleta` | Maleta | `briefcase` | `Briefcase` | não |
+| `aviao` | Avião | `plane` | `Plane` | não |
+| `livro` | Livro | `book-open` | `BookOpen` | sim, redesenhado (lombada mais longa, curvas diferentes) |
+| `casa` | Casa | `house` | `House` | só arredondamento (`5.999` → `6`), visualmente igual |
+| `coracao` | Coração | `heart` | `Heart` | sim, redesenhado (ponta inferior arredondada) |
+| `haltere` | Haltere | `dumbbell` | `Dumbbell` | sim, espelhado |
+| `formatura` | Estudos | `graduation-cap` | `GraduationCap` | não |
+| `remedio` | Remédio | `pill` | `Pill` | não |
+| `presente` | Presente | `gift` | `Gift` | sim, redesenhado (laço menor, caixa mais larga) |
 
-**Resposta à pendência do [framework.md §6.5](framework.md#65-regras-que-acompanham):** os **10 nomes continuam iguais** no `lucide-react-native` 1.69.0 (última versão, publicada em 2026-11-05). Mas **6 dos 10 desenhos mudaram** desde a v0.460.0 (5 de forma visível: carrinho, livro, coração, haltere, presente; casa só no arredondamento). Ou seja: usar o pacote atual dá ícones um pouco diferentes do protótipo.
-
-Como foi verificado: existência de `dist/cjs/icons/<nome>.js` no pacote publicado (índice do unpkg) e comparação elemento a elemento (`path`, `circle`, `rect` e atributos) entre os SVGs de `assets/icons/` e o `__iconData` de cada ícone no pacote.
+**Estado em 2026-11-16 (DO-4, conferido):**
+- **App:** pacote `lucide-react-native` 1.69.0, versão exata.
+- **Protótipo:** `Main.dc.html` com os ícones da 1.69.0 (UI-0, 2026-11-16, conferido por script pelo `designer-ui`; comentário na l. 506).
+- **`assets/icons/`:** **trocado para a 1.69.0 pela UI-0b em 2026-11-16** (`designer-ui`). Os 10 SVGs vêm do pacote oficial `lucide-static@1.69.0`, com o cabeçalho `@license lucide-static v1.69.0 - ISC`, e foram conferidos por script contra o pacote do app e o protótipo, sem diferença de desenho. Conferido no DO-4: os 10 arquivos têm o cabeçalho da 1.69.0 e o `LICENSE` é idêntico, byte a byte, ao de `mobile/node_modules/lucide-react-native/LICENSE`.
+- A pasta tem só os 10 ícones de lista, sem `trash.svg` nem os outros ícones de interface (a UI-0b não pedia). Os ícones de interface vêm do pacote no app e da mesma geometria 1.69.0 no protótipo. Se um dia for preciso ter os SVGs de interface em `assets/icons/` (ex.: para a loja ou para a tela "Sobre"), eles saem do mesmo `lucide-static@1.69.0`.
 
 ## 2. Ícones de interface
 
-Hoje desenhados à mão no protótipo (I-10). Equivalentes Lucide para o app e para o protótipo:
+Todos Lucide 1.69.0, traço 2 (I-10). Mesmo nome no protótipo e no app.
 
-| Uso | Lucide (1.69.0) | Geometria do protótipo igual à Lucide? |
+| Uso | Lucide / componente | Onde (MVP e MVP-2) |
 |---|---|---|
-| Voltar ("Sair da lista") | `chevron-left` / `ChevronLeft` | ✅ |
-| Abrir (cartão) | `chevron-right` / `ChevronRight` | ✅ |
-| Adicionar | `plus` / `Plus` | ✅ |
-| Concluído | `check` / `Check` | ❌ (protótipo: traço próprio) |
-| Modo foco | `lock` / `Lock` | ❌ (protótipo: cadeado menor) |
-| Editar | `pencil` / `Pencil` | ❌ |
-| Apagar | `trash` / `Trash` (caminho A) · `trash-2` (caminho B) | ❌ (o protótipo imita o antigo `trash-2`; **`trash-2` não existe mais** em 1.69.0: o `trash` atual já tem as duas linhas internas) |
-| Seção "Concluídos" aberta (**novo, DO-2**) | `chevron-down` / `ChevronDown` | — (não existe no protótipo) |
+| Voltar | `chevron-left` / `ChevronLeft` | "Sair da lista"; **novo uso (DO-4):** saída de "Editar lista" e saída da lixeira |
+| Abrir (cartão) | `chevron-right` / `ChevronRight` | Cartão do Início, prévia; seção "Concluídos" recolhida |
+| Seção aberta | `chevron-down` / `ChevronDown` | Seção "Concluídos" aberta |
+| Adicionar | `plus` / `Plus` | "Nova lista", "+" do novo item |
+| Concluído | `check` / `Check` | Círculo concluído |
+| Modo foco | `lock` / `Lock` | Selo |
+| Editar | `pencil` / `Pencil` | Deslize "Editar"; **novo uso (DO-4):** botão "Editar lista" do cabeçalho |
+| Apagar / lixeira | `trash` / `Trash` | Deslize "Apagar", "Apagar" da edição; **novos usos (DO-4):** "Apagar lista", acesso "Lixeira" no Início (em cor neutra), "Apagar de vez", "Esvaziar lixeira" |
 
-## 3. Estratégia de ícones: dois caminhos (aguarda o usuário)
+`trash-2` **não existe** na 1.69.0 (o `trash` atual já tem as duas linhas internas) e não deve ser usado. O `inbox` da variante de teste está fora deste inventário ([prototipo-de-teste](../prototipo-de-teste/caixa-de-entrada.md)).
 
-> **Status (DO-2, 2026-11-05):** a escolha da versão **não é do `design-ops`**: mexe no CLAUDE.md ("Lucide v0.460.0") e foi levada ao usuário pelo `lider-design` (plano PO-007-012 §8.5). A I-10 (todos os ícones de interface Lucide, traço 2) **está decidida** e vale nos dois caminhos. O DO-2 especifica os ícones **pelo nome**; só `trash`/`trash-2` muda de nome entre os caminhos.
+**Nenhum ícone novo no MVP-2:** `pencil` e `trash` já existiam; só ganharam usos novos.
 
-| | **Caminho A** – pacote atual com versão fixa | **Caminho B** – manter a v0.460.0 |
-|---|---|---|
-| O quê | `lucide-react-native` com versão **exata** (hoje 1.69.0); protótipo e `assets/icons/` atualizados para a mesma versão (`lucide-static`) | Os 10 SVGs locais v0.460.0 continuam; ícones de interface também tirados do `lucide-static` 0.460.0; no app, componentes gerados a partir desses SVGs (`react-native-svg`) |
-| Ícones de lista | 5 mudam de desenho (carrinho, livro, coração, haltere, presente) | Iguais aos de hoje |
-| Lixeira | `trash` (já tem as duas linhas internas) | `trash-2` (existe na 0.460.0; equivale ao desenho do protótipo) |
-| `chevron-down` (novo) | ✅ existe | ✅ existe |
-| CLAUDE.md | Muda a versão registrada (sessão principal) | Sem mudança |
-| Licença no "Sobre" | ISC + trecho MIT do Feather (§6) | ISC (aviso da 0.460.0) |
-| Custo | Atualizar 17 SVGs e o protótipo uma vez | Gerar e manter componentes à mão; atualizar fica mais difícil |
-| Recomendação do DO-1 (mantida como **proposta**) | ✅ recomendado | alternativa |
+## 3. Estratégia de ícones: caminho A (decidido)
 
-**Protótipo (UI-1/UI-2, conferido no DO-3):** sem decisão do usuário, o protótipo seguiu o **caminho B**, como manda o plano PO-007-012 §10.3. Os ícones de interface (`chevron-left`, `chevron-right`, `chevron-down`, `plus`, `check`, `lock`, `pencil`, `trash-2`) têm geometria idêntica à do `lucide-static` 0.460.0. O `inbox` da variante de teste também é 0.460.0, mas fica fora deste inventário ([prototipo-de-teste](../prototipo-de-teste/caixa-de-entrada.md)). A decisão A ou B continua com o usuário e precisa sair **antes da publicação para a F2**.
+> **Decidido pelo usuário em 2026-11-05 (D-032).** Até o DO-3 este capítulo apresentava dois caminhos (A: pacote atual com versão fixa; B: manter a 0.460.0). O usuário escolheu o **A**, que era a recomendação do DO-1. O caminho B saiu; o registro da comparação fica no [histórico](../historico.md) (DO-1 e DO-2).
 
-Conferido em 2026-11-05 (unpkg): `chevron-down`, `check`, `lock`, `pencil`, `plus`, `chevron-left`, `chevron-right`, `trash` e `trash-2` existem no `lucide-static` 0.460.0; `chevron-down` existe no `lucide-react-native` 1.69.0.
+| Ponto | Regra |
+|---|---|
+| Pacote no app | `lucide-react-native`, **versão exata** no `package.json` (sem `^` nem `~`); hoje 1.69.0. Dependência *peer*: `react-native-svg` |
+| Protótipo | Mesma versão do app (geometria do `lucide-static` igual) |
+| `assets/icons/` | Mesma versão do app: SVGs do `lucide-static` e o `LICENSE` do pacote. Na 1.69.0 desde a UI-0b (2026-11-16) |
+| Lixeira | `trash` |
+| Atualizar a versão | Mudança de design, não de dependência: o `design-ops` compara os desenhos (como no DO-1, §1), registra no histórico e só então o app, o protótipo e `assets/icons/` sobem juntos. Atualização automática (Dependabot/Renovate) não pode subir a Lucide sozinha |
+| Licença | ISC + trecho MIT do Feather (§6) |
 
-### Especificação do ícone novo (para quem implementa)
-| Nome | Origem | Formato | Tamanho de uso | Onde |
-|---|---|---|---|---|
-| `chevron-down` | Lucide, mesma versão dos demais (A ou B) | SVG 24 × 24, traço 2 | `icon.size.md` (20) | Cabeçalho "Concluídos (n)" aberto |
-
-### Regras de uso (valem nas duas opções)
+### Regras de uso
 
 | Regra | Valor |
 |---|---|
 | Grade | 24 × 24 |
 | Tamanhos | `icon.size.xs` 14 · `sm` 18 · `md` 20 · `lg` 22 · `xl` 24 ([tokens §8](../tokens.md#8-tamanhos)) |
+| Tamanho em botões com texto (**DO-4**) | Chevrons de navegação (`chevron-left`): `lg` 22. Ícones de ação ao lado do texto (`pencil`, `trash`): `sm` 18. Ver [botão](../atomos/botao.md) |
 | Traço | `icon.stroke` = 2; no app, `absoluteStrokeWidth` **desligado** (o traço escala com o tamanho, como no protótipo) |
 | Cor | Herdada do token de texto do contexto (`color` = `t.color.…`); nunca hex solto |
 | Acessibilidade | Sempre decorativo (`accessible={false}`); o rótulo fica no componente pai |
@@ -77,32 +73,32 @@ Conferido em 2026-11-05 (unpkg): `chevron-down`, `check`, `lock`, `pencil`, `plu
 ## 4. Fontes
 - **Nenhum arquivo de fonte.** Fonte do sistema: Roboto (Android) e San Francisco (iOS). Não definir `fontFamily`.
 - Licença: não se aplica (fontes do sistema operacional).
+- Medições de largura de texto (DO-2 e DO-4) usam a Roboto variável do repositório oficial do Google Fonts (`ofl/roboto`), baixada só para medir, fora do projeto.
 
 ## 5. Imagens
-- O protótipo **não usa** imagens raster nem ilustrações.
-- Futuras (não especificadas ainda): ícone do app e *splash* (dependem do nome do app, PO-016) e capturas para a loja (`release-mobile`). Especificação quando houver demanda.
+- O protótipo **não usa** imagens raster nem ilustrações. O MVP-2 também não (lixeira vazia e Início vazio são só texto).
+- Futuras (não especificadas ainda): ícone do app e *splash* (dependem do nome do app, P-03) e capturas para a loja (`release-mobile`). Especificação quando houver demanda.
 
 ## 6. Licenças e aviso obrigatório
 
 | Asset | Versão | Licença | Obrigação |
 |---|---|---|---|
-| Lucide (SVGs em `assets/icons/`) | `lucide-static` 0.460.0 | ISC | Manter o aviso de copyright e a licença junto ao app (tela "Sobre", PO-004) |
-| `lucide-react-native` (proposta) | 1.69.0 | ISC + MIT (ícones derivados do Feather) | Mesmo aviso, **com o trecho MIT do Feather**: o `LICENSE` do pacote 1.69.0 lista os ícones derivados do Feather, e entre eles estão `check`, `chevron-left`, `chevron-right`, `lock`, `plus` e `trash`, que usamos na interface |
+| `lucide-react-native` (app) | 1.69.0 | ISC + MIT (ícones derivados do Feather) | Manter o aviso de copyright e a licença junto ao app (tela "Sobre", PO-004), **com o trecho MIT do Feather**: o `LICENSE` da 1.69.0 lista os ícones derivados do Feather, e entre eles estão `check`, `chevron-left`, `chevron-right`, `lock`, `plus` e `trash`, que usamos na interface (D-032) |
+| SVGs em `assets/icons/` | `lucide-static` 1.69.0 (desde 2026-11-16, UI-0b) | ISC + MIT (mesmo `LICENSE`) | Mesmo aviso. O `assets/icons/LICENSE` é idêntico ao do pacote do app (conferido no DO-4) |
 
 Texto do aviso para a tela "Sobre" (rascunho para o `ux-writer`/PO-004; copiar o `LICENSE` do pacote na versão fixada):
 - "Ícones: Lucide (lucide.dev), licença ISC. Copyright (c) Lucide Icons and Contributors. Parte dos ícones deriva do Feather, licença MIT, Copyright (c) 2013-present Cole Bemis."
 
-Observação: o `LICENSE` local (v0.460.0) diz "Cole Bemis 2013-2022 … Lucide Contributors 2022"; o de 1.69.0 diz "Lucide Icons and Contributors 2026" e separa o MIT. Se a proposta for aceita, trocar o `assets/icons/LICENSE` pelo da versão fixada.
+Até 2026-11-16 o `assets/icons/LICENSE` era o da 0.460.0 ("Cole Bemis 2013-2022 … Lucide Contributors 2022", sem o MIT separado); foi trocado na UI-0b.
 
-## 7. Onde ficam (proposta para o app)
+## 7. Onde ficam (app)
 
 | Tipo | Onde |
 |---|---|
-| Ícones | Pacote `lucide-react-native` (sem arquivos locais no app); `assets/icons/` fica como referência de design e para o protótipo |
-| Licenças de terceiros | Texto na tela "Sobre"; cópia dos `LICENSE` em `assets/licenses/` (nome sugerido: `lucide.txt`) |
+| Ícones | Pacote `lucide-react-native` (sem arquivos locais no app); `assets/icons/` fica como referência de design |
+| Licenças de terceiros | Texto na tela "Sobre"; cópia dos `LICENSE` em `assets/licenses/` (nome sugerido: `lucide.txt`), quando a PO-004 for feita |
 | Ícone do app / *splash* | `assets/app/` (a especificar) |
 
-## 8. Fontes consultadas (2026-11-05)
-- Registro do npm: [lucide-react-native](https://registry.npmjs.org/lucide-react-native) (versão 1.69.0, ISC, publicada em 2026-11-05; *peer* `react-native-svg` ^12–^15).
-- Pacote publicado: [unpkg.com/lucide-react-native@1.69.0](https://unpkg.com/lucide-react-native@1.69.0/) (`dist/cjs/icons/*.js` e `LICENSE`).
-- SVGs locais: `assets/icons/*.svg` e `assets/icons/LICENSE` (`lucide-static` v0.460.0).
+## 8. Fontes consultadas
+- 2026-11-05: registro do npm, [lucide-react-native](https://registry.npmjs.org/lucide-react-native) (1.69.0, ISC; *peer* `react-native-svg` ^12–^15); pacote publicado em [unpkg.com/lucide-react-native@1.69.0](https://unpkg.com/lucide-react-native@1.69.0/) (`dist/cjs/icons/*.js` e `LICENSE`).
+- 2026-11-16 (DO-4): `assets/icons/*.svg` (cabeçalho), `cmp` entre `assets/icons/LICENSE` e `mobile/node_modules/lucide-react-native/LICENSE` (idênticos), comentário de versão em `prototipo/Main.dc.html` l. 506.

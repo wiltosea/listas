@@ -13,7 +13,8 @@
 ## Próximo: MVP 1.0 no Android (grátis, offline, sem conta)
 - **Marco M2 – Projeto React Native criado** (PO-002), rodando no Android nesta máquina.
 - **Núcleo + "nada se perde":** PO-003, PO-007, PO-008, PO-004.
-- **Gestão de listas e primeiro uso** (se P-06 = sim): PO-030, PO-029, PO-028.
+- **Gestão de listas** (pedido do usuário em 2026-11-16, D-035 a D-039): **PO-028 (editar lista), PO-029 (apagar lista) e PO-031 (lixeira de listas)**, Must. Design (plano MVP-2, as três juntas) começa já, em paralelo ao teste do MVP em aparelho; implementação depois das correções desse teste: PO-028 primeiro, depois o par PO-029 + PO-031 (saem juntas). L-1 a L-3 decididas (D-040 a D-042); plano de design pronto.
+- **Primeiro uso** (se P-06 = sim): PO-030.
 - **Acabamento:** PO-009, PO-010, PO-012, PO-013 (Should); PO-011 e PO-014 se couberem (Could).
 - **F2 executada** com o protótipo atualizado. O resultado ajusta o MVP antes do lançamento quando for barato (textos, padrões) e alimenta a fase 2.
 - **Lançamento:** PO-016 (nome), PO-015 (política e ficha), PO-017 (revisão jurídica), `seguranca-privacidade` + pentests aplicáveis.

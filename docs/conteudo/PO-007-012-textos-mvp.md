@@ -48,7 +48,7 @@ Regras: nunca "0 pendentes"; sem exclamação, emoji ou elogio; mesma cor de tex
 | `inicio.cartao.rotulo` | Rótulo do cartão inteiro (um único elemento, papel botão) | — (não visível) | — | **Rótulo:** `{nome}, {contagem}`. Ex.: "Mercado, 3 pendentes" · "Viagem, tudo concluído" · "Leituras, sem itens". Mesmo texto visível, na mesma ordem (WCAG 2.5.3). Não começa por "Abrir lista". Ícone, cor e seta não são anunciados. ⚠️ Nome longo entra inteiro no rótulo. |
 | `inicio.cartao.dica` | Dica do cartão (opcional) | — (não visível) | 12 | **Dica:** "Abre a lista". |
 
-Sem mudança no Início: "Minhas listas" (papel cabeçalho), "1 lista" / "{n} listas", "Nova lista". O estado sem listas ("Nenhuma lista ainda. Crie a primeira abaixo.") fica como está até a PO-030.
+Sem mudança no Início: "Minhas listas" (papel cabeçalho), "1 lista" / "{n} listas", "Nova lista". O estado sem listas ("Nenhuma lista ainda. Crie a primeira abaixo.") fica como está até a PO-030. **Substituído em 2026-11-16 pelo W-3** (`inicio.vazio`, "Sem listas. Toque em Nova lista para criar uma.", sem "0 listas"; [PO-028-031-textos-mvp2.md](PO-028-031-textos-mvp2.md) §5.2).
 
 ## 5. Dentro da lista
 
@@ -230,5 +230,6 @@ Sem mudança: campo "Novo item" (rótulo) e o exemplo "Digite e aperte Enter…"
 | 2026-11-05 | Criação (W-1): textos de PO-007 a PO-012, conjunto único da contagem, troca de "Recomeçar lista" por "Desmarcar todos". | `ux-writer` |
 | 2026-11-05 | Conferência da etapa 4 (`lider-design`, plano §5 e §10.1): W-1 **aprovado**. Decisões registradas: (1) **"Desmarcar todos"** aprovado como texto da tela (botão, `accessibilityAction`, aviso); "Recomeçar lista" fica como nome interno da funcionalidade (PO-012, D-021). (2) **Rótulo do item = só o texto do item**, sem "pendente"/"concluído"; o estado vem do papel `checkbox`. (3) **`novaLista.preSelecao` final = versão curta** "Cor e ícone já escolhidos. Pode trocar." (39). Pendências 1, 2 e 4 da §12 resolvidas; a 3 (Q-A) continua aberta. | `ux-writer` |
 | 2026-11-05 | Q-A decidida pelo usuário: contador do nome `novaLista.nome.contador` ("{n}/40", a partir de 30), dica do campo, dois anúncios (30 e 40) e comportamento no limite (§7.1). Textos existentes conferidos: nenhum muda. | `ux-writer` |
+| 2026-11-16 | §4: texto do Início vazio substituído pelo W-3 (plano MVP-2 §9.2 ponto 4). O contador (§7.1) vale igual em "Editar lista", com as mesmas chaves. | `ux-writer` |
 
 **Delegação ao Ollama:** uma chamada para rascunhar variações do rótulo "Recomeçar lista" passou do tempo (75 s, sem resposta) e foi abandonada; comprimentos contados com `wc -m` (ferramenta exata). Revisão ortográfica de 7 frases novas pelo `qwen3:8b`: sem erros apontados (conferido por mim).

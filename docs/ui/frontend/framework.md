@@ -1,6 +1,6 @@
 # Framework visual e estratégia de estilos
 
-> **Status:** **proposta**, de 2026-11-05. Aguarda a decisão do dono do produto (Q7 em [decisoes.md](../../produto/decisoes.md)). Bloqueia a PO-002 (criação do projeto React Native).
+> **Status:** **decidido** pelo usuário em 2026-11-05 (D-031, que encerra a D-019/Q7 em [decisoes.md](../../produto/decisoes.md)): `StyleSheet` do React Native + tokens próprios em TypeScript, sem biblioteca de estilo extra. A análise abaixo fica como registro (era proposta de 2026-11-05). Status corrigido no DO-4 (2026-11-16); o texto da análise não mudou.
 > **Autor:** `design-ops`. A análise é do `design-ops`; a decisão é do usuário.
 > **Pesquisa feita em:** 2026-11-05 (registro do npm, GitHub e documentação oficial; links na seção 8).
 
