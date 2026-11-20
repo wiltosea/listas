@@ -21,7 +21,7 @@ const SWIPE_MAX = 140;
 type Undo = { kind: 'restore'; items: Item[] } | { kind: 'recheck'; ids: number[] };
 type Toast = { text: string; undo: Undo; seq: number };
 
-export function ListScreen({ listId, onExit }: { listId: number; onExit: () => void }) {
+export function ListScreen({ listId, onExit, onEdit }: { listId: number; onExit: () => void; onEdit: () => void }) {
   const list = useLists().find((l) => l.id === listId);
   const insets = useSafeAreaInsets();
   const keyboard = useKeyboardVisible();
@@ -64,6 +64,10 @@ export function ListScreen({ listId, onExit }: { listId: number; onExit: () => v
   const exit = () => {
     saveEdit();
     onExit();
+  };
+  const openEdit = () => {
+    saveEdit();
+    onEdit();
   };
 
   // Voltar do Android: fecha a edição, depois o item aberto, depois sai para o Início.
@@ -218,23 +222,33 @@ export function ListScreen({ listId, onExit }: { listId: number; onExit: () => v
           {exitButton}
           <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 8 }}>
             <Tile color={list.color} icon={list.icon} size={36} />
-            <Text accessibilityRole="header" numberOfLines={1} style={[s.cardName, { flexShrink: 1 }]}>{list.name}</Text>
+            <Text accessibilityRole="header" accessibilityActions={[{ name: 'edit', label: 'Editar lista' }]} onAccessibilityAction={openEdit} numberOfLines={1} style={[s.cardName, { flexShrink: 1 }]}>{list.name}</Text>
           </View>
         </View>
       ) : (
         <View style={[st.header, { paddingTop: insets.top + 24, paddingBottom: 16, gap: 12 }]}>
           <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
             {exitButton}
-            <View style={st.badge}>
-              <Lock size={14} color={c.textSecondary} strokeWidth={2} />
-              <Text style={{ fontSize: 13, lineHeight: 18, fontWeight: '600', color: c.textSecondary }}>Modo foco</Text>
-            </View>
+            <Pressable
+              onPress={openEdit}
+              accessibilityRole="button"
+              accessibilityLabel="Editar lista"
+              accessibilityHint="Muda nome, cor e ícone ou apaga a lista"
+              style={({ pressed }) => [{ height: 44, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, marginRight: -8 }, pressed && { opacity: PRESSED }]}
+            >
+              <Pencil size={18} color={c.text} strokeWidth={2} />
+              <Text style={s.action}>Editar lista</Text>
+            </Pressable>
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 12 }}>
             <Tile color={list.color} icon={list.icon} size={36} />
             <View style={{ flex: 1, gap: 2 }}>
-              <Text accessibilityRole="header" numberOfLines={2} style={s.title}>{list.name}</Text>
+              <Text accessibilityRole="header" accessibilityActions={[{ name: 'edit', label: 'Editar lista' }]} onAccessibilityAction={openEdit} numberOfLines={2} style={s.title}>{list.name}</Text>
               <Text style={s.secondary14}>{contagem(pendCount, list.items.length)}</Text>
+              <View style={[st.badge, { alignSelf: 'flex-start', marginTop: 6 }]}>
+                <Lock size={14} color={c.textSecondary} strokeWidth={2} />
+                <Text style={{ fontSize: 13, lineHeight: 18, fontWeight: '600', color: c.textSecondary }}>Modo foco</Text>
+              </View>
             </View>
           </View>
         </View>

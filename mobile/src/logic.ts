@@ -45,3 +45,42 @@ export function cleanText(text: string): string {
 export function plural(n: number, um: string, varios: string): string {
   return n === 1 ? `1 ${um}` : `${n} ${varios}`;
 }
+
+// Lixeira de listas (D-039 a D-042): a lista fica 30 dias; o último dia é o dia em que foi apagada + 30.
+export const TRASH_DAYS = 30;
+const MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'maio', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+const MESES_EXTENSO = [
+  'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro',
+];
+const startOfDay = (t: number) => {
+  const d = new Date(t);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+};
+const lastDay = (deletedAt: number) => {
+  const d = new Date(deletedAt);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() + TRASH_DAYS).getTime();
+};
+
+/** Depois do último dia, a lista é apagada de vez sozinha. */
+export function trashExpired(deletedAt: number, now: number): boolean {
+  return startOfDay(now) > lastDay(deletedAt);
+}
+
+/** Data do cartão da lixeira: curta na tela, por extenso para o leitor de tela. */
+export function prazoLixeira(deletedAt: number, now: number): { curto: string; extenso: string } {
+  const last = new Date(lastDay(deletedAt));
+  if (last.getTime() === startOfDay(now)) return { curto: 'até hoje', extenso: 'hoje' };
+  const dia = last.getDate();
+  const mes = last.getMonth();
+  if (last.getFullYear() === new Date(now).getFullYear()) {
+    return { curto: `até ${dia} de ${MESES[mes]}`, extenso: `${dia} de ${MESES_EXTENSO[mes]}` };
+  }
+  const ano = last.getFullYear();
+  return { curto: `até ${dia} ${MESES[mes]} ${ano}`, extenso: `${dia} de ${MESES_EXTENSO[mes]} de ${ano}` };
+}
+
+/** Quantidade total de itens (não pendentes) no cartão da lixeira. */
+export function itensTexto(total: number): string {
+  if (total === 0) return 'Sem itens';
+  return total === 1 ? '1 item' : `${total} itens`;
+}

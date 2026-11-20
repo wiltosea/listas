@@ -1,19 +1,39 @@
-import { ChevronRight, Plus } from 'lucide-react-native';
+import { ChevronRight, Plus, Trash } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { contagem, plural } from './logic';
-import { useLists } from './store';
+import { contagem, fitName, plural } from './logic';
+import { restoreList, useLists, useTrash } from './store';
 import { c, PRESSED } from './tokens';
-import { CardBody, s } from './ui';
+import { CardBody, Notice, s } from './ui';
 
-export function Home({ onOpen, onNew }: { onOpen: (id: number) => void; onNew: () => void }) {
+export function Home({ notice, onCloseNotice, onOpen, onNew, onTrash }: {
+  notice: { id: number; seq: number } | null;
+  onCloseNotice: () => void;
+  onOpen: (id: number) => void;
+  onNew: () => void;
+  onTrash: () => void;
+}) {
   const lists = useLists();
+  const trash = useTrash();
+  const trashedName = notice ? trash.find((l) => l.id === notice.id)?.name : undefined;
   const insets = useSafeAreaInsets();
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <View style={{ paddingTop: insets.top + 24, paddingHorizontal: 20, paddingBottom: 20, gap: 4 }}>
         <Text accessibilityRole="header" style={s.title}>Minhas listas</Text>
-        <Text style={s.secondary15}>{plural(lists.length, 'lista', 'listas')}</Text>
+        {lists.length > 0 && <Text style={s.secondary15}>{plural(lists.length, 'lista', 'listas')}</Text>}
+        {trash.length > 0 && (
+          <Pressable
+            onPress={onTrash}
+            accessibilityRole="button"
+            accessibilityLabel={`Lixeira, ${plural(trash.length, 'lista', 'listas')}`}
+            accessibilityHint="Abre as listas apagadas"
+            style={({ pressed }) => [{ alignSelf: 'flex-start', height: 44, flexDirection: 'row', alignItems: 'center', gap: 6, marginLeft: -8, paddingHorizontal: 8 }, pressed && { opacity: PRESSED }]}
+          >
+            <Trash size={18} color={c.textSecondary} strokeWidth={2} />
+            <Text style={[s.action, { color: c.textSecondary }]}>Lixeira</Text>
+          </Pressable>
+        )}
       </View>
       <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 24, gap: 12 }}>
         {lists.map((l) => {
@@ -32,8 +52,20 @@ export function Home({ onOpen, onNew }: { onOpen: (id: number) => void; onNew: (
             </Pressable>
           );
         })}
-        {lists.length === 0 && <Text style={s.empty}>Nenhuma lista ainda. Crie a primeira abaixo.</Text>}
+        {lists.length === 0 && <Text style={s.empty}>Sem listas. Toque em Nova lista para criar uma.</Text>}
       </ScrollView>
+      {notice && trashedName !== undefined && (
+        <Notice
+          seq={notice.seq}
+          text={`Lista na lixeira: ${trashedName}`}
+          label={`Lista na lixeira: ${fitName(trashedName, 23)}. Dá para desfazer.`}
+          onUndo={() => {
+            restoreList(notice.id);
+            onCloseNotice();
+          }}
+          onClose={onCloseNotice}
+        />
+      )}
       <View style={{ paddingTop: 12, paddingHorizontal: 20, paddingBottom: insets.bottom + 16 }}>
         <Pressable
           onPress={onNew}

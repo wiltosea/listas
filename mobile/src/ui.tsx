@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Keyboard, Platform, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Keyboard, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { contagem } from './logic';
 import { c, hex, iconOf } from './tokens';
 
@@ -86,3 +86,39 @@ export const s = StyleSheet.create({
   fieldFocus: { borderWidth: 2, borderColor: c.text, paddingHorizontal: 15 },
   empty: { paddingVertical: 48, paddingHorizontal: 16, textAlign: 'center', fontSize: 15, lineHeight: 20, color: c.textSecondary },
 });
+
+/** Aviso inferior com "Desfazer" (Início e Lixeira). Some sozinho, menos com leitor de tela ativo. */
+export function Notice({ text, label, seq, onUndo, onClose }: {
+  text: string; label?: string; seq: number; onUndo: () => void; onClose: () => void;
+}) {
+  const reader = useScreenReader();
+  useEffect(() => {
+    if (reader) return;
+    const t = setTimeout(onClose, 8000);
+    return () => clearTimeout(t);
+  }, [seq, reader, onClose]);
+  return (
+    <View
+      key={seq}
+      accessible={false}
+      accessibilityLiveRegion="polite"
+      style={{
+        marginHorizontal: 20, marginBottom: 8, minHeight: 48, paddingLeft: 16, paddingRight: 4, borderRadius: 14,
+        backgroundColor: c.surfaceInverse, flexDirection: 'row', alignItems: 'center', gap: 8,
+      }}
+    >
+      <Text numberOfLines={1} accessibilityLabel={label ?? text} style={{ flex: 1, fontSize: 15, lineHeight: 20, color: c.textInverse }}>
+        {text}
+      </Text>
+      <Pressable
+        onPress={onUndo}
+        accessibilityRole="button"
+        accessibilityActions={[{ name: 'dismiss', label: 'Fechar aviso' }]}
+        onAccessibilityAction={onClose}
+        style={{ height: 44, paddingHorizontal: 12, justifyContent: 'center' }}
+      >
+        <Text style={[s.action, { color: c.textInverse }]}>Desfazer</Text>
+      </Pressable>
+    </View>
+  );
+}
