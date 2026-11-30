@@ -1,0 +1,46 @@
+# Chaves de assinatura, certificados e senhas
+*.jks
+*.keystore
+*.pem
+*.key
+*.p8
+*.p12
+*.mobileprovision
+senha.txt
+keystore.properties
+local.properties
+
+# Variáveis de ambiente e credenciais
+.env
+.env.*
+!.env.example
+google-services.json
+GoogleService-Info.plist
+
+# Configurações locais de ferramentas
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Bancos de dados locais (podem conter listas reais)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Pacotes gerados
+*.apk
+*.aab
+*.ipa
+
+# Dependências, builds e logs
+node_modules/
+.expo/
+mobile/android/
+mobile/ios/
+*.log
+
+# Sistema e editores
+.DS_Store
+.idea/
+.vscode/

@@ -157,3 +157,13 @@ export function getPref(key: string): string | null {
 export function setPref(key: string, value: string) {
   db.runSync('INSERT OR REPLACE INTO preferences (key, value) VALUES (?, ?)', [key, value]);
 }
+
+/** "Reiniciar o app": apaga listas, itens e preferências. Sem desfazer. */
+export function wipeAll() {
+  db.withTransactionSync(() => {
+    db.runSync('DELETE FROM items');
+    db.runSync('DELETE FROM lists');
+    db.runSync('DELETE FROM preferences');
+  });
+  changed();
+}

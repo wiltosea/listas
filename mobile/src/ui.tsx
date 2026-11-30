@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Keyboard, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { contagem } from './logic';
+import { AccessibilityInfo, Keyboard, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { contagem, onlyDigits, PIN_MAX } from './logic';
 import { c, hex, iconOf } from './tokens';
 
 export function useKeyboardVisible(): boolean {
@@ -120,5 +120,27 @@ export function Notice({ text, label, seq, onUndo, onClose }: {
         <Text style={[s.action, { color: c.textInverse }]}>Desfazer</Text>
       </Pressable>
     </View>
+  );
+}
+
+/** Campo de senha numérica (PIN). Enter confirma. */
+export function PinField({ value, onChange, onSubmit, label, autoFocus = true }: {
+  value: string; onChange: (v: string) => void; onSubmit: () => void; label: string; autoFocus?: boolean;
+}) {
+  const [focused, setFocused] = useState(false);
+  return (
+    <TextInput
+      value={value}
+      onChangeText={(t) => onChange(onlyDigits(t))}
+      onSubmitEditing={onSubmit}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      autoFocus={autoFocus}
+      secureTextEntry
+      keyboardType="number-pad"
+      maxLength={PIN_MAX}
+      accessibilityLabel={label}
+      style={[s.field, { height: 56, fontSize: 22, letterSpacing: 6, textAlign: 'center' }, focused && s.fieldFocus]}
+    />
   );
 }

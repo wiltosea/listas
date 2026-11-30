@@ -1,6 +1,6 @@
 # Documentação técnica
 
-Dono: `tech-lead` (exceto `banco-de-dados/`, do `dev-banco-dados`).
+Mantida pela sessão principal.
 
 | Arquivo | Conteúdo | Status |
 |---|---|---|

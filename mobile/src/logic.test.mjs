@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contagem, preselect, fitName, cleanText, plural, prazoLixeira, trashExpired, itensTexto, COLOR_IDS, ICON_IDS } from './logic.ts';
+import { contagem, preselect, fitName, cleanText, plural, prazoLixeira, trashExpired, itensTexto, onlyDigits, validPin, shouldLock, LOCK_AFTER_MS, COLOR_IDS, ICON_IDS } from './logic.ts';
 
 test('contagem', () => {
   assert.equal(contagem(0, 0), 'Sem itens');
@@ -41,4 +41,17 @@ test('itens no cartão da lixeira', () => {
   assert.equal(itensTexto(0), 'Sem itens');
   assert.equal(itensTexto(1), '1 item');
   assert.equal(itensTexto(3), '3 itens');
+});
+test('PIN: só dígitos, 4 a 6', () => {
+  assert.equal(onlyDigits('12a3-4567890'), '123456');
+  assert.equal(validPin('123'), false);
+  assert.equal(validPin('1234'), true);
+  assert.equal(validPin('123456'), true);
+  assert.equal(validPin('1234567'), false);
+  assert.equal(validPin('12a4'), false);
+});
+test('tranca depois de 30 s em segundo plano', () => {
+  assert.equal(shouldLock(null, 100000), false);
+  assert.equal(shouldLock(1000, 1000 + LOCK_AFTER_MS - 1), false);
+  assert.equal(shouldLock(1000, 1000 + LOCK_AFTER_MS), true);
 });

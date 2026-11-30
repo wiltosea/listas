@@ -1,6 +1,6 @@
 # Delegação de tarefas ao Ollama (modelo local)
 
-Todos os agentes do time **devem delegar ao Ollama** as partes mecânicas do trabalho, **quebrando as tarefas o máximo possível**. O objetivo é economizar uso do Claude sem perder qualidade: o modelo local faz o volume, o agente faz o julgamento.
+A sessão principal **pode delegar ao Ollama** as partes mecânicas do trabalho, **quebrando as tarefas o máximo possível**. O objetivo é economizar uso do Claude sem perder qualidade: o modelo local faz o volume, a sessão principal faz o julgamento.
 
 ## Como chamar
 
@@ -34,7 +34,7 @@ Não use os outros modelos instalados (sem ajuste de segurança ou fracos em pt-
 - Resumir páginas, artigos, avaliações de lojas e documentos longos (por partes).
 - Extrair dados para tabelas (preços, funcionalidades, datas) a partir de texto já coletado.
 - Classificar e agrupar itens (comentários, achados, bugs, ideias).
-- Primeiros rascunhos e variações de texto (o `ux-writer` escolhe e ajusta).
+- Primeiros rascunhos e variações de texto (a sessão principal escolhe e ajusta).
 - Rascunhos de testes, boilerplate, conversões de formato e explicações de código.
 - Revisão mecânica: ortografia, padronização de termos do glossário, listas de verificação.
 - Triagem de saídas de ferramentas (ex.: resumir `npm audit` ou logs) antes da análise.
@@ -57,10 +57,10 @@ Se a chamada passar do tempo, divida a entrada em partes menores.
 
 ## Revisão obrigatória
 
-Todo resultado do Ollama é **rascunho**. O agente confere contra a fonte, corrige erros e só então usa. Se o resultado vier ruim duas vezes, quebre mais a tarefa ou faça você mesmo.
+Todo resultado do Ollama é **rascunho**. A sessão principal confere contra a fonte, corrige erros e só então usa. Se o resultado vier ruim duas vezes, quebre mais a tarefa ou faça você mesmo.
 
 Se o Ollama não estiver rodando (`scripts/ollama.sh` retorna erro), siga sem ele e informe na resposta final.
 
 ## Registro
 
-Na resposta final, cada agente informa em uma linha o que delegou ao Ollama (ex.: "Ollama: 12 resumos de avaliações e 1 tabela de preços, todos revisados").
+Na resposta final, a sessão principal informa em uma linha o que delegou ao Ollama (ex.: "Ollama: 12 resumos de avaliações e 1 tabela de preços, todos revisados").

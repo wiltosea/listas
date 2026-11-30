@@ -21,7 +21,7 @@ Estado atual: o MVP (PO-007 a PO-012) está implementado em `mobile/` (Expo SDK 
 - `src/store.ts`: SQLite (`expo-sqlite`) com escrita síncrona; cada função grava e avisa as telas (`useLists`). O desfazer reinsere o item com o mesmo `id`, e a ordem dos itens é o `id`.
 - `src/logic.ts`: regras puras (contagem, pré-seleção de cor e ícone, limites), sem React Native, para rodar no teste do Node.
 - `src/tokens.ts`: cores, paleta e ícones, transcritos de `docs/ui/tokens.md`. `src/ui.tsx`: estilos e hooks compartilhados.
-- `src/Home.tsx`, `src/NewList.tsx`, `src/ListScreen.tsx`: as telas. A `ListScreen` guarda só o estado passageiro (edição, deslize aberto, 1 s do item marcado, aviso de desfazer).
+- `src/Home.tsx`, `src/NewList.tsx` (também é a tela "Editar lista", pelo `editId`), `src/ListScreen.tsx`, `src/Lixeira.tsx`: as telas. A lixeira usa `deleted_at` em `lists` (apagar de vez sozinho após 30 dias, em `store.ts`). A `ListScreen` guarda só o estado passageiro (edição, deslize aberto, 1 s do item marcado, aviso de desfazer).
 - O plano em `docs/tecnico/` previa React Navigation, Reanimated, Gesture Handler e Keyboard Controller; o app usa só o que vem no React Native (`Animated`, `PanResponder`, `KeyboardAvoidingView`). Adicionar essas bibliotecas só se o teste em aparelho mostrar necessidade.
 
 ## Plataforma e stack
@@ -48,57 +48,27 @@ Registro completo e motivos em `docs/produto/decisoes.md` (D-001 a D-030); visã
 - **Cada lista tem nome, cor e ícone** (o ícone substituiu a letra inicial). Na criação, cor e ícone já vêm pré-selecionados com a próxima cor e o próximo ícone ainda não usados (o ciclo recomeça quando todos estiverem em uso); só o nome é obrigatório; cor e ícone são sempre grátis.
   - Cores: Azul `#2B59C3`, Verde `#2F7D4F`, Laranja `#C2570C`, Roxo `#6D4BC2`, Rosa `#B83A75`.
   - Ícones (10, Lucide, versão fixada no app): carrinho (`shopping-cart`), maleta (`briefcase`), avião (`plane`), livro (`book-open`), casa (`house`), coração (`heart`), haltere (`dumbbell`), estudos (`graduation-cap`), remédio (`pill`), presente (`gift`).
-- **Editar e apagar lista (D-036 a D-039, ainda não implementado; PO-028, PO-029, PO-031):** de dentro da lista, um botão visível no cabeçalho abre "Editar lista" (nome, cor e ícone, no formulário da criação já preenchido; salva na hora). "Apagar lista" fica nessa tela, separado e em vermelho; não pede confirmação, volta ao Início e mostra o aviso "Desfazer". Se o aviso some, a lista vai para a **lixeira de listas**, onde pode ser restaurada. Não há editar nem apagar lista pelo Início. A lixeira abre pelo Início, por um acesso discreto que só aparece quando há listas nela, e nunca de dentro de uma lista; guarda cada lista por 30 dias e depois apaga de vez sozinha; permite "apagar de vez" por lista e "Esvaziar lixeira", sem confirmação e com o aviso "Desfazer" (L-1 a L-3, respondidas em 2026-11-16).
+- **Editar e apagar lista (D-036 a D-039; PO-028, PO-029, PO-031; implementado em `mobile/` mas sem teste em aparelho):** de dentro da lista, um botão visível no cabeçalho abre "Editar lista" (nome, cor e ícone, no formulário da criação já preenchido; salva na hora). "Apagar lista" fica nessa tela, separado e em vermelho; não pede confirmação, volta ao Início e mostra o aviso "Desfazer". Se o aviso some, a lista vai para a **lixeira de listas**, onde pode ser restaurada. Não há editar nem apagar lista pelo Início. A lixeira abre pelo Início, por um acesso discreto que só aparece quando há listas nela, e nunca de dentro de uma lista; guarda cada lista por 30 dias e depois apaga de vez sozinha; permite "apagar de vez" por lista e "Esvaziar lixeira", sem confirmação e com o aviso "Desfazer" (L-1 a L-3, respondidas em 2026-11-16).
+- **Senha do app (D-043; implementado em `mobile/` mas sem teste em aparelho):** PIN opcional de 4 a 6 números, criado/trocado/removido em "Ajustes" (engrenagem no Início). Pede a senha ao abrir e ao voltar após 30 s em segundo plano. Sem recuperação: "Esqueci a senha" leva a reiniciar o app, que apaga tudo (segurar o botão por 3 s; exceção a "sem confirmação"). Só tranca a tela, sem criptografar o banco; hash com sal em `expo-secure-store` (`src/security.ts`), tela em `src/Lock.tsx`. Com senha, capturas de tela ficam bloqueadas (`expo-screen-capture`).
 - Ao criar uma lista, o app entra direto nela.
 - **Fora do MVP:** lembretes, "compartilhar para o app", widget, conta/nuvem, IA, anúncios, *streaks* e gamificação.
 
-## Time de agentes e processo
+## Processo de trabalho
 
-O usuário é o dono do produto e tem a palavra final. O subagente **`product-owner`** é a porta de entrada: todo pedido novo (funcionalidade, mudança, problema) passa primeiro por ele, que cria a história com critérios de aceite em `docs/produto/`, prioriza e diz quais agentes acionar e em que ordem. A sessão principal aciona os agentes nessa ordem, em sequência (subagentes não chamam uns aos outros); só roda em paralelo agentes independentes que o `lider-design` indicar como paralelos, e só pula etapas que o `product-owner` marcar como não aplicáveis.
+O usuário é o dono do produto e tem a palavra final. Não há subagentes no projeto: a sessão principal faz o trabalho direto, no tamanho que o pedido pede.
 
-### Fluxo completo
-
-1. **`product-owner`**: história, critérios de aceite, prioridade e encaminhamento entre as áreas.
-2. **`lider-design`**: se o item envolve pesquisa, UX, textos ou interface, monta o plano de design: decide quais agentes de design agem, em que ordem e com que demanda. A sessão principal segue esse plano e volta a ele entre as etapas quando houver dúvida ou conflito.
-3. Agentes de design, conforme o plano (ordem padrão):
-   - **`pesquisador-design`** (opcional): evidências quando faltar base para a decisão.
-   - **`analista-ux`**: obrigatório antes de qualquer alteração de UI. Parecer "Não recomendado" ou perguntas em aberto → levar ao usuário antes de seguir.
-   - **`ux-writer`** (se houver texto), **`design-ops`** (se houver token, componente ou padrão novo).
-   - **`designer-ui`**: altera o protótipo (único que mexe em `prototipo/`).
-   - **`design-ops`**: registra o que mudou.
-4. **`lider-design`**: revisão final de design (Aprovado para engenharia / Ajustes necessários).
-5. **`tech-lead`**: plano técnico em `docs/tecnico/`.
-6. **`dev-banco-dados`** (se houver dados novos ou consultas) e **`dev-react-native`**: implementação.
-7. **`tech-lead`**: revisão de código (Aprovado / Ajustes necessários).
-8. **`qa-mobile`**: testes (Liberado / Bloqueado). Bugs voltam ao desenvolvedor responsável.
-9. **`product-owner`**: aceite da entrega.
-
-Antes de cada lançamento: **`seguranca-privacidade`** e os testes de vulnerabilidade aplicáveis (**`pentest-mobile`**, **`pentest-banco-dados`**, **`pentest-web`**, **`pentest-backend`**), depois **`release-mobile`**. Achado **Crítico** ou **Alto** aberto bloqueia o lançamento, salvo se o usuário aceitar o risco por escrito. Os agentes de pentest só testam este projeto e ambientes do usuário, nunca terceiros, e não corrigem código.
-
-**Delegação ao Ollama:** todos os agentes delegam as partes mecânicas do trabalho (resumir, extrair, classificar, rascunhar) a modelos locais via `scripts/ollama.sh`, quebrando as tarefas o máximo possível e revisando todo resultado. Regras em `docs/processo/delegacao-ollama.md`.
+- **Pedido novo (funcionalidade, mudança, problema):** conferir as regras de produto acima e `docs/produto/decisoes.md`. Se o pedido contradiz uma decisão registrada, ou deixa uma dúvida de produto em aberto, perguntar ao usuário antes de mexer.
+- **Mudança de interface:** ver o comportamento de referência em `prototipo/` e os tokens em `docs/ui/`, e seguir as regras de produto (modo foco, sem confirmação, desfazer, áreas de toque de 44px, acessibilidade). Se a mudança alterar uma regra, atualizar o `CLAUDE.md` e registrar a decisão em `docs/produto/decisoes.md`.
+- **Implementação:** código em `mobile/`, seguindo a arquitetura descrita acima e as decisões em `docs/tecnico/adr/`. Regras novas vão em `src/logic.ts` com teste em `src/logic.test.mjs`. Rodar `npm run check` (dentro de `mobile/`) antes de dar o trabalho por pronto.
+- **Textos:** pt-BR, tom neutro e curto, consistentes com os já usados no app (`docs/conteudo/`).
+- **Antes de um lançamento:** revisar privacidade e dados (LGPD, política de privacidade, formulário de Segurança dos dados da Google Play, permissões, licenças de terceiros, sem SDK de terceiros nem analytics), dependências (`npm audit`) e o pacote gerado (APK/AAB). Achado **Crítico** ou **Alto** aberto bloqueia o lançamento, salvo se o usuário aceitar o risco por escrito. Testes de vulnerabilidade só neste projeto e em ambientes do usuário, nunca em terceiros.
+- **Ollama (opcional):** as partes mecânicas (resumir, extrair, classificar, rascunhar) podem ser delegadas a modelos locais via `scripts/ollama.sh`, revisando todo resultado. Regras em `docs/processo/delegacao-ollama.md`.
 
 Nada é publicado em loja, enviado para revisão, commitado ou enviado ao repositório sem autorização explícita do usuário.
 
-### Donos de cada pasta
+### Documentação
 
-| Pasta | Dono |
-|---|---|
-| `docs/produto/` | `product-owner` |
-| `docs/research/` | `pesquisador-design` |
-| `docs/design/` | `lider-design` |
-| `docs/ux/` | `analista-ux` |
-| `docs/conteudo/` | `ux-writer` |
-| `docs/ui/` | `design-ops` (nunca altera o projeto) |
-| `prototipo/` | `designer-ui` |
-| `docs/tecnico/`, esqueleto e configs compartilhadas | `tech-lead` |
-| `docs/tecnico/banco-de-dados/` e camada de dados do app | `dev-banco-dados` |
-| Código do app (telas e funcionalidades) | `dev-react-native` |
-| `docs/qa/` e testes ponta a ponta | `qa-mobile` |
-| `docs/release/`, configs de build e CI | `release-mobile` |
-| `docs/seguranca/privacidade/` | `seguranca-privacidade` |
-| `docs/seguranca/{mobile,web,backend,banco-de-dados}/` | `pentest-*` |
-| `CLAUDE.md` | sessão principal (os agentes só propõem mudanças) |
-| `docs/processo/`, `scripts/` | sessão principal |
+`docs/` guarda o histórico das decisões e dos planos de quando o projeto era conduzido por um time de agentes (PO-001 a PO-031). Os arquivos de `docs/produto/`, `docs/design/`, `docs/ux/`, `docs/conteudo/`, `docs/research/`, `docs/seguranca/` e `docs/tecnico/planos/` são registro e referência: não precisam ser seguidos como processo, e as menções a agentes neles são só histórico. `docs/produto/decisoes.md` (decisões D-001 em diante), `docs/ui/` (tokens e componentes) e `docs/tecnico/` (arquitetura e ADRs) seguem valendo como fonte; quando mudarem, atualizar o arquivo correspondente. O `CLAUDE.md` e `docs/processo/` são mantidos pela sessão principal.
 
 ## Visual
 
@@ -110,8 +80,7 @@ Nada é publicado em loja, enviado para revisão, commitado ou enviado ao reposi
 
 - `assets/icons/`: os 10 SVGs da Lucide + `LICENSE`. A licença (ISC, mais o trecho MIT dos ícones derivados do Feather a partir da 1.x) exige manter o aviso de copyright junto ao app (ex.: tela "Sobre").
 - `prototipo/`: código-fonte do protótipo navegável (formato `.dc.html` do canvas de design do claude.ai). `Main.dc.html` contém toda a lógica e as três telas (Início, Dentro da lista, Nova lista); os outros arquivos só abrem `Main` numa tela inicial diferente. Serve como referência de comportamento e layout para a implementação em React Native.
-- `docs/`: documentação de cada agente (ver tabela "Donos de cada pasta"). `docs/ui/` tem tokens (claro e escuro), átomos, moléculas, organismos e padrões do protótipo atual.
-- `.claude/agents/`: os 17 subagentes do projeto.
+- `docs/`: documentação do projeto (ver "Documentação" acima). `docs/ui/` tem tokens (claro e escuro), átomos, moléculas, organismos e padrões do protótipo atual.
 - Protótipo publicado: https://claude.ai/artifact/12MeLCaZFeSDVni4sLrr1K
 
 ## Próximos passos
@@ -119,4 +88,4 @@ Nada é publicado em loja, enviado para revisão, commitado ou enviado ao reposi
 1. Design do MVP (PO-007 a PO-012) aprovado para engenharia em 2026-11-05 (`docs/design/planos/PO-007-012-mvp-regras-revisadas.md` §11). Falta trocar os ícones do protótipo para a versão fixada (caminho A) e incluir o contador do nome (limite de 40 caracteres).
 2. Pesquisa F2 (6 a 8 sessões com adultos com TDAH): materiais em `docs/research/PO-018-f2/`; faltam as decisões do usuário (protocolo §11), a revisão do termo por advogado(a) e o F2-2.
 3. Testar o app num aparelho Android (Expo Go ou emulador) e corrigir o que aparecer: teclado, deslize, voltar do Android e TalkBack nunca rodaram de verdade.
-4. Antes do lançamento: nome do app (P-03), identificador do pacote, ícone, tela "Sobre" com a licença da Lucide, privacidade, pentests e release. Backlog e roadmap em `docs/produto/`.
+4. Antes do lançamento: nome do app (P-03), identificador do pacote, ícone, tela "Sobre" com a licença da Lucide, privacidade, testes de vulnerabilidade e release. Backlog e roadmap em `docs/produto/`.

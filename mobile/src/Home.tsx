@@ -1,4 +1,4 @@
-import { ChevronRight, Plus, Trash } from 'lucide-react-native';
+import { ChevronRight, Plus, Settings, Trash } from 'lucide-react-native';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { contagem, fitName, plural } from './logic';
@@ -6,12 +6,13 @@ import { restoreList, useLists, useTrash } from './store';
 import { c, PRESSED } from './tokens';
 import { CardBody, Notice, s } from './ui';
 
-export function Home({ notice, onCloseNotice, onOpen, onNew, onTrash }: {
+export function Home({ notice, onCloseNotice, onOpen, onNew, onTrash, onSettings }: {
   notice: { id: number; seq: number } | null;
   onCloseNotice: () => void;
   onOpen: (id: number) => void;
   onNew: () => void;
   onTrash: () => void;
+  onSettings: () => void;
 }) {
   const lists = useLists();
   const trash = useTrash();
@@ -20,7 +21,17 @@ export function Home({ notice, onCloseNotice, onOpen, onNew, onTrash }: {
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <View style={{ paddingTop: insets.top + 24, paddingHorizontal: 20, paddingBottom: 20, gap: 4 }}>
-        <Text accessibilityRole="header" style={s.title}>Minhas listas</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+          <Text accessibilityRole="header" style={s.title}>Minhas listas</Text>
+          <Pressable
+            onPress={onSettings}
+            accessibilityRole="button"
+            accessibilityLabel="Ajustes"
+            style={({ pressed }) => [{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -10 }, pressed && { opacity: PRESSED }]}
+          >
+            <Settings size={22} color={c.textSecondary} strokeWidth={2} />
+          </Pressable>
+        </View>
         {lists.length > 0 && <Text style={s.secondary15}>{plural(lists.length, 'lista', 'listas')}</Text>}
         {trash.length > 0 && (
           <Pressable

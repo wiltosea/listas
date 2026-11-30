@@ -84,3 +84,18 @@ export function itensTexto(total: number): string {
   if (total === 0) return 'Sem itens';
   return total === 1 ? '1 item' : `${total} itens`;
 }
+
+// Senha do app (PIN numérico). Sem recuperação: quem esquece só reinicia o app, e isso apaga os dados.
+export const PIN_MIN = 4;
+export const PIN_MAX = 6;
+/** Tempo em segundo plano a partir do qual o app volta trancado. */
+export const LOCK_AFTER_MS = 30_000;
+/** Tempo que se segura o botão que apaga tudo. */
+export const WIPE_HOLD_MS = 3000;
+
+export const onlyDigits = (text: string) => text.replace(/\D/g, '').slice(0, PIN_MAX);
+export const validPin = (pin: string) => new RegExp(`^\\d{${PIN_MIN},${PIN_MAX}}$`).test(pin);
+/** Voltou do segundo plano: tranca se passou o tempo. `since` é quando saiu (ou null se nunca saiu). */
+export function shouldLock(since: number | null, now: number): boolean {
+  return since !== null && now - since >= LOCK_AFTER_MS;
+}
